@@ -308,7 +308,6 @@ function renderFeatured(data) {
   return (
     '<article class="featured-talk">' +
     '<div class="featured-copy">' +
-    '<p class="eyebrow">Featured talk</p>' +
     (title ? `<h3>${title}</h3>` : "") +
     (meta ? `<p class="timeline-meta">${e(meta)}</p>` : "") +
     `${description}${link}` +
@@ -359,13 +358,13 @@ async function renderOrcid(fm, data) {
   return (
     '<section class="orcid-block">' +
     '<div class="section-heading">' +
-    "<div><p class=\"eyebrow\">ORCID</p><h2>Academic writing</h2></div>" +
+    "<div><h2>Academic writing</h2></div>" +
     `<p class="section-note">Public works from ORCID, newest first. ${works.length} shown.</p>` +
     "</div>" +
     `<p class="orcid-status">${e(statusBits.join(" · "))} · <a href="https://orcid.org/${e(orcidId)}" target="_blank" rel="noopener noreferrer">View full ORCID record <span>→</span></a></p>` +
     `<ol class="orcid-list">${workItemsHtml}</ol>` +
     (reviews.length
-      ? `<div class="section-heading"><div><p class="eyebrow">Peer review</p><h2>Journal reviews</h2></div></div><ol class="orcid-list">${reviewItemsHtml}</ol>`
+      ? `<div class="section-heading"><div><h2>Journal reviews</h2></div></div><ol class="orcid-list">${reviewItemsHtml}</ol>`
       : "") +
     "</section>"
   );
@@ -516,7 +515,7 @@ class Builder {
 </form>`
       : '<div class="contact-notice"><p>The contact form is temporarily unavailable. Please try again later.</p></div>';
     return `<div class="contact-inner">
-  <div class="contact-copy"><p class="eyebrow">Contact</p><h2>Get in touch</h2><p>For collaborations, press, speaking, or project inquiries, send a message.</p></div>
+  <div class="contact-copy"><h2>Get in touch</h2><p>For collaborations, press, speaking, or project inquiries, send a message.</p></div>
   <div class="contact-form-wrap">
     ${form}
   </div>
@@ -560,7 +559,7 @@ class Builder {
     return `<footer class="site-footer">
   <div class="footer-brand">© ${new Date().getFullYear()} ${name}</div>
   <div class="footer-links">${linkedinLink}${orcidLink}${onairLink}</div>
-  <p class="footer-note">Static site · built from one markdown file</p>
+  <p class="footer-note">Made with <a href="https://kilo.ai" target="_blank" rel="noopener noreferrer">Kilocode</a></p>
 </footer>`;
   }
 
@@ -592,7 +591,6 @@ ${this.renderFooter()}
   async renderHome(contentHtml) {
     const hero = `<section class="home-hero">
   <div class="hero-copy">
-    <p class="eyebrow">Research · Writing · Performance · Making</p>
     <h1>${e(this.fm.tagline || "Research, performance, and making.")}</h1>
     <p class="lede">${e(this.fm.intro || "")}</p>
     <div class="hero-actions">
@@ -612,14 +610,14 @@ ${this.renderFooter()}
 </section>`;
     const accomplishments = `<section class="section">
   <div class="section-heading">
-    <div><p class="eyebrow">Selected</p><h2>Recent professional accomplishments</h2></div>
+    <div><h2>Recent professional accomplishments</h2></div>
     <p class="section-note">Selected roles, projects, and outcomes, newest first.</p>
   </div>
   ${contentHtml || '<p class="placeholder">No accomplishments yet.</p>'}
 </section>`;
     const index = `<section class="section">
   <div class="section-heading">
-    <div><p class="eyebrow">Index</p><h2>What I work on</h2></div>
+    <div><h2>What I work on</h2></div>
     <p class="section-note">Six pages, one icon each. Icons reveal as you scroll.</p>
   </div>
   ${this.renderIndex()}
@@ -640,7 +638,7 @@ ${this.renderFooter()}
     const description = metadata.description || "";
     const hero = `<header class="page-hero">
   <div class="page-hero-icon" data-reveal>${iconSvg(metadata.icon || "research")}</div>
-  <div><p class="eyebrow">Section</p><h1>${e(title)}</h1><p>${e(description)}</p></div>
+  <div><h1>${e(title)}</h1><p>${e(description)}</p></div>
 </header>`;
     const content = `<div class="page-content">${contentHtml || '<p class="placeholder">No content yet.</p>'}</div>`;
     return this.renderPage({

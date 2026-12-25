@@ -5,6 +5,7 @@ description: "A personal site covering research, writing, speaking, voice work, 
 orcid: "0000-0002-9667-9251"
 linkedin_url: "https://linkedin.com/in/jeremypesner"
 onair_url: "https://onair.cc/jeremy-pesner"
+onair_favicon: "assets/images/onair-favicon.ico"
 orcid_favicon: "assets/images/orcid-favicon.ico"
 form_endpoint: ""
 tagline: "Research, performance, and making."
@@ -504,7 +505,7 @@ css: |
     .page-hero h1{
       max-width:14ch;
       margin:0 0 16px;
-      font-size:clamp(2.8rem,6vw,5.2rem);
+      font-size:clamp(8rem,14vw,16rem);
       line-height:.92;
       letter-spacing:-.04em;
       font-weight:500;
@@ -770,8 +771,8 @@ css: |
     }
     .footer-links a{color:var(--ink);text-decoration:none}
     .footer-links a:hover{color:var(--accent)}
-    .footer-links svg{width:20px;height:20px}
-    .footer-links img{width:20px;height:20px;vertical-align:middle}
+    .footer-links svg{width:44px;height:44px}
+    .footer-links img{width:44px;height:44px;vertical-align:middle}
     .footer-note{
       width:100%;
       margin:8px 0 0;
@@ -781,6 +782,7 @@ css: |
       text-transform:uppercase;
       color:var(--muted);
     }
+    .footer-note a{color:var(--ink);text-decoration:none}
     .not-found{
       width:min(100% - 40px,var(--wrap));
       margin-inline:auto;
