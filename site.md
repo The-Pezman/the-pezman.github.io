@@ -929,15 +929,6 @@ id: "0000-0002-9667-9251"
 max: 12
 :::
 
-::: review
-- title: "[Review title placeholder]"
-  venue: "[Journal name]"
-  role: "Reviewer"
-  year: 2026
-  url: "https://example.com/"
-  description: "Replace this with your peer review entry. Add as many entries as needed."
-:::
-
 ### Non-academic writing
 
 ::: writing
