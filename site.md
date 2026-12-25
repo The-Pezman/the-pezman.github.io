@@ -108,17 +108,19 @@ max: 12
 ## Tutoring
 
 ::: subjects
-- subject: Mathematics - Elementary through Calculus II
+- subject: "Elementary Mathematics through Calculus II"
   years: 20
-- subject: Introductory Programming, Computer Science I & II, Analysis of Algorithms, Java, Python, HTML/CSS/Javascript
+- subject: "Introductory Programming, Computer Science I & II, Analysis of Algorithms, Java, Python, HTML/CSS/Javascript"
   years: 15
-- subject: "Data Analysis & Visualization: Statistics, R, Python, Graphing"
+- subject: "Data Analysis & Visualization, Statistics, R, Python, Graphing"
   years: 10
-- subject: "Expository Writing: Essays,"
+- subject: "Writing, Essays, Fiction, Debate"
   years: 25
-- subject: "Standardized Tests: SAT, GRE, GMAT"
+- subject: "Standardized Tests, SAT, GRE, GMAT"
   years: 10
 :::
+
+Prices range from $60-80 per hour, depending on number of hours requested.
 
 ### Testimonials
 
