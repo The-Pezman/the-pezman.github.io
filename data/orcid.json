@@ -1,6 +1,6 @@
 {
   "orcid_id": "0000-0002-9667-9251",
-  "fetched_at": "2026-12-25T07:26:58.372Z",
+  "fetched_at": "2026-12-25T07:47:09.824Z",
   "works": [
     {
       "title": "Ensuring Social Impact at Every Stage of Technology Research & Development",
@@ -17,6 +17,7 @@
       "url": "https://doi.org/10.1145/1566445.1566474"
     }
   ],
+  "reviews": [],
   "total": 2,
   "cached": false
 }

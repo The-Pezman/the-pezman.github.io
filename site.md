@@ -5,6 +5,7 @@ description: "A personal site covering research, writing, speaking, voice work, 
 orcid: "0000-0002-9667-9251"
 linkedin_url: "https://linkedin.com/in/jeremypesner"
 onair_url: "https://onair.cc/jeremy-pesner"
+orcid_favicon: "assets/images/orcid-favicon.ico"
 form_endpoint: ""
 tagline: "Research, performance, and making."
 intro: "I’m a researcher, writer, speaker, and performer. This site gathers my work across fields — and the people I collaborate with."

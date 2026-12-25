@@ -137,6 +137,34 @@ function summarizeOrcidWork(summary) {
   };
 }
 
+function summarizeOrcidPeerReview(summary) {
+  const reviewed = summary["reviewed-item"] || {};
+  const titleBlock = reviewed.title || {};
+  const titleValue = titleBlock.title || {};
+  const title = typeof titleValue === "object" ? titleValue.value || "" : titleValue || "";
+  const dateBlock = reviewed["completion-date"] || {};
+  const year = (dateBlock.year || {}).value || "";
+  const reviewTypeBlock = reviewed["review-type"] || {};
+  const reviewType =
+    typeof reviewTypeBlock === "object" ? reviewTypeBlock.value || "" : String(reviewTypeBlock || "");
+  const roleBlock = reviewed["reviewer-role"] || {};
+  const role =
+    typeof roleBlock === "object" ? roleBlock.value || "" : String(roleBlock || "");
+  const rawUrl = reviewed.url || {};
+  const url = typeof rawUrl === "string" ? rawUrl : rawUrl?.value || "";
+  const normalizedUrl = String(url || "").replace(/^http:\/\/dx\.doi\.org\//, "https://doi.org/");
+  const venue = reviewType || role || "Peer review";
+  return {
+    title: String(title || ""),
+    year: String(year || ""),
+    type: String(summary.type || ""),
+    venue: String(venue || ""),
+    url: normalizedUrl,
+    reviewType: String(reviewType || ""),
+    role: String(role || ""),
+  };
+}
+
 async function fetchOrcidWorks(orcidId, token) {
   const headers = {
     Accept: "application/json",
@@ -159,6 +187,31 @@ async function fetchOrcidWorks(orcidId, token) {
   return works;
 }
 
+async function fetchOrcidPeerReviews(orcidId, token) {
+  const headers = {
+    Accept: "application/json",
+    "User-Agent": "the-pezman-site/1.0 (+https://the-pezman.github.io/)",
+  };
+  if (token) headers.Authorization = `Bearer ${token}`;
+  const response = await fetch(
+    `https://pub.orcid.org/v3.0/${encodeURIComponent(orcidId)}/peer-review`,
+    { headers }
+  );
+  if (!response.ok) throw new Error(`ORCID peer-review HTTP ${response.status}`);
+  const payload = await response.json();
+  const reviews = [];
+  for (const group of payload.group || []) {
+    for (const summary of group["peer-review-summary"] || []) {
+      const review = summarizeOrcidPeerReview(summary);
+      if (review.title) reviews.push(review);
+    }
+  }
+  reviews.sort((a, b) =>
+    String(b.year || "").localeCompare(String(a.year || "")) || a.title.localeCompare(b.title)
+  );
+  return reviews;
+}
+
 async function fetchOrcid(fm, data) {
   const orcidId = String((data && data.id) || fm.orcid || "").trim();
   if (!orcidId) {
@@ -177,6 +230,7 @@ async function fetchOrcid(fm, data) {
   const clientSecret = (process.env.ORCID_CLIENT_SECRET || "").trim();
 try {
     let works;
+    let reviews;
     if (clientId && clientSecret) {
       const tokenResponse = await fetch("https://orcid.org/oauth/token", {
         method: "POST",
@@ -190,13 +244,24 @@ try {
       if (!tokenResponse.ok) throw new Error(`ORCID token HTTP ${tokenResponse.status}`);
       const tokenPayload = await tokenResponse.json();
       works = await fetchOrcidWorks(orcidId, tokenPayload.access_token);
+      try {
+        reviews = await fetchOrcidPeerReviews(orcidId, tokenPayload.access_token);
+      } catch (_reviewError) {
+        reviews = [];
+      }
     } else {
       works = await fetchOrcidWorks(orcidId, null);
+      try {
+        reviews = await fetchOrcidPeerReviews(orcidId, null);
+      } catch (_reviewError) {
+        reviews = [];
+      }
     }
     const result = {
       orcid_id: orcidId,
       fetched_at: new Date().toISOString(),
       works,
+      reviews,
       total: works.length,
       cached: false,
     };
@@ -260,6 +325,7 @@ async function renderOrcid(fm, data) {
   const maxItems = Number(content.max || fm.orcid_max || 12);
   const result = await fetchOrcid(fm, content);
   const works = result.works || [];
+  const reviews = result.reviews || [];
   const fetchedAt = result.fetched_at;
   const cached = Boolean(result.cached);
   const error = result.error;
@@ -268,7 +334,7 @@ async function renderOrcid(fm, data) {
   else if (cached) statusBits.push("Cached data");
   else statusBits.push("No cached data yet");
   if (cached && error) statusBits.push("Live fetch unavailable");
-  const items = works.slice(0, maxItems).map((work) => {
+  const workItems = works.slice(0, maxItems).map((work) => {
     const meta = [work.type, work.venue].filter(Boolean).map(e).join(" · ");
     const link = work.url
       ? `<a class="text-link" href="${e(work.url)}">View publication <span>→</span></a>`
@@ -278,9 +344,18 @@ async function renderOrcid(fm, data) {
   <div><h3>${e(work.title)}</h3>${link}</div>
 </li>`;
   });
-  const itemsHtml = items.length
-    ? items.join("")
-    : '<li class="orcid-empty">No public works are available on this ORCID record yet.</li>';
+  const reviewItems = reviews.map((review) => {
+    const meta = [review.venue, review.role].filter(Boolean).map(e).join(" · ");
+    const link = review.url
+      ? `<a class="text-link" href="${e(review.url)}">View review <span>→</span></a>`
+      : "";
+    return `<li class="orcid-item">
+  <div class="orcid-meta"><span>${e(review.reviewType || "Peer review")}</span><span>${e(review.year)}</span></div>
+  <div><h3>${e(review.title)}</h3>${meta ? `<p class="timeline-meta">${e(meta)}</p>` : ""}${link}</div>
+</li>`;
+  });
+  const workItemsHtml = workItems.length ? workItems.join("") : '<li class="orcid-empty">No public works are available on this ORCID record yet.</li>';
+  const reviewItemsHtml = reviewItems.length ? reviewItems.join("") : '<li class="orcid-empty">No public peer reviews are available on this ORCID record yet.</li>';
   return (
     '<section class="orcid-block">' +
     '<div class="section-heading">' +
@@ -288,7 +363,10 @@ async function renderOrcid(fm, data) {
     `<p class="section-note">Public works from ORCID, newest first. ${works.length} shown.</p>` +
     "</div>" +
     `<p class="orcid-status">${e(statusBits.join(" · "))} · <a href="https://orcid.org/${e(orcidId)}" target="_blank" rel="noopener noreferrer">View full ORCID record <span>→</span></a></p>` +
-    `<ol class="orcid-list">${itemsHtml}</ol>` +
+    `<ol class="orcid-list">${workItemsHtml}</ol>` +
+    (reviews.length
+      ? `<div class="section-heading"><div><p class="eyebrow">Peer review</p><h2>Journal reviews</h2></div></div><ol class="orcid-list">${reviewItemsHtml}</ol>`
+      : "") +
     "</section>"
   );
 }
@@ -465,13 +543,14 @@ class Builder {
     const name = e(this.fm.name || "[Your Name]");
     const linkedin = e(this.fm.linkedin_url || "");
     const orcid = e(this.fm.orcid || "");
+    const orcidFavicon = this.fm.orcid_favicon || "";
     const onairUrl = this.fm.onair_url || "";
     const onairFavicon = this.fm.onair_favicon || "";
     const linkedinLink = linkedin
       ? `<a href="${linkedin}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">${linkedinIcon()}</a>`
       : "";
     const orcidLink = orcid
-      ? `<a href="https://orcid.org/${orcid}" target="_blank" rel="noopener noreferrer">ORCID</a>`
+      ? `<a href="https://orcid.org/${orcid}" target="_blank" rel="noopener noreferrer" aria-label="ORCID profile">${orcidFavicon ? `<img src="${e(orcidFavicon)}" alt="" width="20" height="20">` : "ORCID"}</a>`
       : "";
     const onairLink = onairUrl
       ? `<a href="${e(onairUrl)}" target="_blank" rel="noopener noreferrer" aria-label="onAir Networks profile">${
