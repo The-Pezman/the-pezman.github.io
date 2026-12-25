@@ -278,13 +278,17 @@
       background:var(--paper);
       border:2px solid var(--accent);
     }
-    .timeline-year{
-      padding-top:6px;
-      font-family:var(--sans);
-      font-size:22px;
-      letter-spacing:.12em;
-      text-transform:uppercase;
-      color:var(--accent);
+    .timeline-item.has-video{
+      grid-template-columns:minmax(0,320px) minmax(0,1fr);
+      gap:32px;
+      align-items:start;
+    }
+    .timeline-item.has-video .timeline-video{
+      max-width:320px;
+    }
+    .timeline-item.has-video .timeline-year{
+      display:block;
+      margin-bottom:8px;
     }
     .timeline-body h3{
       margin:0 0 6px;

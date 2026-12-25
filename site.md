@@ -114,6 +114,7 @@ max: 12
   event: "[Event or organization]"
   location: "[City, Country]"
   url: "https://example.com/"
+  video: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
   description: "Optional note about the talk."
 - year: 2025
   title: "[Talk title placeholder]"

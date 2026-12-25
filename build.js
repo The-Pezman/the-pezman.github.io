@@ -318,9 +318,16 @@ function renderTimeline(data) {
       const description = entry.description ? mdHtml(entry.description) : "";
       const url = entry.url || "";
       const link = url ? `<a class="text-link" href="${e(url)}">View details <span>→</span></a>` : "";
-      return `<li class="timeline-item">
-  <time class="timeline-year">${e(entry.year || "")}</time>
+      const videoUrl = String(entry.video || "").trim();
+      const videoId = videoUrl.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/)?.[1] || "";
+      const video = videoId
+        ? `<div class="timeline-video"><div class="video-embed"><iframe src="https://www.youtube.com/embed/${videoId}" title="${title}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>`
+        : "";
+      return `<li class="timeline-item${video ? " has-video" : ""}">
+  ${video ? "" : `<time class="timeline-year">${e(entry.year || "")}</time>`}
+  ${video}
   <div class="timeline-body">
+    ${video ? `<time class="timeline-year">${e(entry.year || "")}</time>` : ""}
     ${title ? `<h3>${title}</h3>` : ""}
     ${meta ? `<p class="timeline-meta">${meta}</p>` : ""}
     ${description}${link}
