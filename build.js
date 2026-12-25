@@ -679,8 +679,7 @@ ${this.renderFooter()}
     </dl>
   </div>
   <figure class="portrait">
-    <img src="${e(assetUrl(this.fm.portrait || "assets/images/portrait.svg"))}" alt="Portrait placeholder" width="800" height="1000">
-    <figcaption>Portrait — replace with a photograph</figcaption>
+    <img src="${e(assetUrl(this.fm.portrait || "assets/images/portrait.svg"))}" alt="Portrait" width="800" height="1000">
   </figure>
 </section>`;
     const accomplishments = `<section class="section">
