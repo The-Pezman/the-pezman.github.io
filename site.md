@@ -1022,7 +1022,6 @@ Building on my experience as a stage actor in high school and college, I have re
 ::: audio
 - title: "[Demo title placeholder]"
   src: "assets/audio/placeholder.wav"
-  duration: "0:32"
   role: "[Role / project]"
   credits: "[Voice actor / engineer placeholder]"
   transcript: |
@@ -1071,7 +1070,6 @@ Intro prose placeholder. Replace this with a short introduction to your visual w
 ::: audio
 - title: "[Track title placeholder]"
   src: "assets/audio/placeholder.wav"
-  duration: "0:45"
   credits: "[Artist / engineer placeholder]"
   transcript: ""
 :::
