@@ -433,7 +433,7 @@ async function renderOrcid(fm, data) {
   return (
     '<section class="orcid-block">' +
     '<div class="section-heading">' +
-    "<div><h2>Academic writing</h2></div>" +
+    "<div class=\"heading\"><h2>Academic writing</h2></div>" +
     `<div class="orcid-meta"><p class="orcid-status orcid-status-inline">${e(statusBits.join(" · "))}</p><p class="orcid-link"><a href="https://orcid.org/${e(orcidId)}" target="_blank" rel="noopener noreferrer">View full ORCID record <span>→</span></a></p></div>` +
     "</div>" +
     `<ol class="entry-list">${itemsHtml}${emptyMsg}</ol>` +
@@ -443,7 +443,7 @@ async function renderOrcid(fm, data) {
 
 function renderEntryItem({ title, year, meta, description, url }) {
   const titleHtml = url
-    ? `<a class="entry-title-link" href="${e(url)}">${e(title || "")}</a>`
+    ? `<a class="entry-title-link" href="${e(url)}" target="_blank">${e(title || "")}</a>`
     : e(title || "");
   const yearHtml = e(year || "");
   const metaHtml = meta ? `<p class="entry-meta">${e(meta)}</p>` : "";
