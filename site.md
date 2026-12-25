@@ -112,11 +112,11 @@ max: 12
   years: 20
 - subject: Introductory Programming, Computer Science I & II, Analysis of Algorithms, Java, Python, HTML/CSS/Javascript
   years: 15
-- subject: Data Analysis & Visualization: Statistics, R, Python, Graphing 
+- subject: "Data Analysis & Visualization: Statistics, R, Python, Graphing"
   years: 10
-- subject: Expository Writing: Essays, 
+- subject: "Expository Writing: Essays,"
   years: 25
-- subject: Standardized Tests: SAT, GRE, GMAT 
+- subject: "Standardized Tests: SAT, GRE, GMAT"
   years: 10
 :::
 
