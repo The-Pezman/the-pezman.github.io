@@ -138,28 +138,26 @@ function summarizeOrcidWork(summary) {
 }
 
 function summarizeOrcidPeerReview(summary) {
-  const reviewed = summary["reviewed-item"] || {};
-  const titleBlock = reviewed.title || {};
-  const titleValue = titleBlock.title || {};
-  const title = typeof titleValue === "object" ? titleValue.value || "" : titleValue || "";
-  const dateBlock = reviewed["completion-date"] || {};
+  const orgBlock = summary["convening-organization"] || {};
+  const orgName = typeof orgBlock === "object" ? (orgBlock.name || "") : String(orgBlock || "");
+  const reviewGroupId = summary["review-group-id"] || "";
+  const journal = reviewGroupId.replace(/^issn:/i, "") || orgName || "Peer review";
+  const dateBlock = summary["completion-date"] || {};
   const year = (dateBlock.year || {}).value || "";
-  const reviewTypeBlock = reviewed["review-type"] || {};
-  const reviewType =
-    typeof reviewTypeBlock === "object" ? reviewTypeBlock.value || "" : String(reviewTypeBlock || "");
-  const roleBlock = reviewed["reviewer-role"] || {};
-  const role =
-    typeof roleBlock === "object" ? roleBlock.value || "" : String(roleBlock || "");
-  const rawUrl = reviewed.url || {};
+  const reviewType = summary["review-type"] || "";
+  const role = summary["reviewer-role"] || "";
+  const rawUrl = summary["review-url"] || "";
   const url = typeof rawUrl === "string" ? rawUrl : rawUrl?.value || "";
   const normalizedUrl = String(url || "").replace(/^http:\/\/dx\.doi\.org\//, "https://doi.org/");
-  const venue = reviewType || role || "Peer review";
+  const orcidPath = summary.path || "";
+  const fullUrl = normalizedUrl || (orcidPath ? `https://orcid.org${orcidPath}` : "");
+  const title = orgName || journal || "Peer review";
   return {
     title: String(title || ""),
     year: String(year || ""),
-    type: String(summary.type || ""),
-    venue: String(venue || ""),
-    url: normalizedUrl,
+    type: String(reviewType || ""),
+    venue: String(journal || ""),
+    url: fullUrl,
     reviewType: String(reviewType || ""),
     role: String(role || ""),
   };
@@ -197,10 +195,13 @@ async function fetchOrcidPeerReviews(orcidId, token) {
   async function extractReviews(payload) {
     const reviews = [];
     for (const group of payload.group || []) {
-      const summaries =
-        group["peer-review-summary"] ||
-        (group["peer-review-group"] && group["peer-review-group"]["peer-review-summary"]) ||
-        [];
+      let summaries = group["peer-review-summary"] || [];
+      // Handle nested structure: group -> peer-review-group (array) -> peer-review-summary
+      if (summaries.length === 0 && Array.isArray(group["peer-review-group"])) {
+        for (const pg of group["peer-review-group"]) {
+          summaries = summaries.concat(pg["peer-review-summary"] || []);
+        }
+      }
       for (const summary of summaries) {
         const review = summarizeOrcidPeerReview(summary);
         if (review.title) reviews.push(review);
