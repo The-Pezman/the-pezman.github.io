@@ -3,6 +3,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const { execSync } = require("child_process");
 const marked = require("marked");
 const yaml = require("js-yaml");
 
@@ -451,15 +452,35 @@ function renderReview(data) {
   return `<ol class="writing-list">${items.join("")}</ol>`;
 }
 
+function audioDuration(src) {
+  const clean = String(src || "").replace(/^\/+/, "");
+  const candidates = [path.join(ROOT, clean), path.join(OUT_DIR, clean)];
+  const filePath = candidates.find((p) => fs.existsSync(p));
+  if (!filePath) return "";
+  try {
+    const out = execSync(
+      `ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "${filePath}"`,
+      { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }
+    ).trim();
+    const seconds = parseFloat(out);
+    if (!isFinite(seconds)) return "";
+    const m = Math.floor(seconds / 60);
+    const s = Math.round(seconds % 60);
+    return `${m}:${String(s).padStart(2, "0")}`;
+  } catch (error) {
+    return "";
+  }
+}
+
 function renderAudio(data) {
   if (!Array.isArray(data)) return '<p class="component-error">Audio list expects a list.</p>';
   const items = data
     .filter((entry) => entry && typeof entry === "object")
     .map((entry) => {
       const title = e(entry.title || "");
-      const duration = e(entry.duration || "");
-      const credits = e(entry.credits || "");
       const src = e(assetUrl(entry.src || "assets/audio/placeholder.wav"));
+      const duration = e(entry.duration || audioDuration(entry.src || "assets/audio/placeholder.wav"));
+      const credits = e(entry.credits || "");
       const transcript = entry.transcript ? mdHtml(entry.transcript) : "";
       const details = transcript ? `<details><summary>Transcript</summary>${transcript}</details>` : "";
       const creditsHtml = credits ? `<p class="audio-meta">${credits}</p>` : "";

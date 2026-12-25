@@ -1017,7 +1017,7 @@ description: |
 <!-- id: voice-acting -->
 ## Voice Acting
 
-Intro prose placeholder. Replace this with a short introduction to your voice work, the kinds of roles you seek, and how to listen to the demos.
+Building on my experience as a stage actor in high school and college, I have recorded voice acting demos that demonstrate my suitability for a 
 
 ::: audio
 - title: "[Demo title placeholder]"
