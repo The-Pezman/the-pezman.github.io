@@ -1,18 +1,16 @@
 ---
 name: "Jeremy Pesner"
-title: "Jeremy Pesner — Research, Writing & Performance"
-description: "A personal site covering research, writing, speaking, voice work, spirituality, art, music, and modeling."
-orcid: "0000-0002-9667-9251"
+title: "Jeremy Pesner — Technology Policy, Research and Other Things"
+description: "A personal site about Jeremy Pesner, and his various professional and personal pursuits."
 linkedin_url: "https://linkedin.com/in/jeremypesner"
 linkedin_favicon: "assets/images/linkedin-favicon.png"
 onair_url: "https://onair.cc/jeremy-pesner"
 onair_favicon: "assets/images/onair-favicon.png"
 orcid_favicon: "assets/images/orcid-favicon.png"
 form_endpoint: ""
-tagline: "Research, performance, and making."
-intro: "I’m a researcher, writer, speaker, and performer. This site gathers my work across fields — and the people I collaborate with."
-location: "[City, Country]"
-currently: "[Role / project]"
+tagline: "I research and develop clear plans for technology policy and governance needs"
+intro: "Jeremy Pesner is a policy analyst, researcher and public speaker with a focus on policy issues of artificial intelligence, information technology, telecommunications, innovation and futurism. He is passionate about this work because it allows him to apply an equity lens to the single most revolutionary force of the past two decades, which enables everyone to enjoy the benefits and abilities that these new technology bring. Jeremy is committed to help set the rules and regulations for the major technology decisions we all will face."
+location: "Washington, DC"
 portrait: "assets/images/modeling/jeremy1.jpg"
 sections:
   - id: home
