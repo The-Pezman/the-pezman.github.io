@@ -817,10 +817,10 @@
       margin-inline:auto;
       display:flex;
       flex-wrap:wrap;
-      gap:12px 32px;
+      gap:4px 32px;
       align-items:flex-start;
       justify-content:space-between;
-      padding:16px 20px 48px;
+      padding:8px 20px 48px;
       border-top:1px solid var(--line);
     }
     .footer-brand{
