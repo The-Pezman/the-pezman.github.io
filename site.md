@@ -135,7 +135,7 @@ css: |
       text-decoration:none;
       white-space:nowrap;
       display:inline-flex;
-      align-items:center;
+      align-items:flex-end;
       gap:8px;
     }
     .wordmark-img{
