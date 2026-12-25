@@ -79,7 +79,7 @@ css: |
       background:var(--paper);
       color:var(--ink);
       font-family:var(--serif);
-      font-size:18px;
+      font-size:36px;
       line-height:1.6;
       -webkit-font-smoothing:antialiased;
       text-rendering:optimizeLegibility;
@@ -92,7 +92,7 @@ css: |
     .eyebrow{
       margin:0 0 12px;
       font-family:var(--sans);
-      font-size:11px;
+      font-size:22px;
       line-height:1.4;
       letter-spacing:.14em;
       text-transform:uppercase;
@@ -103,7 +103,7 @@ css: |
       text-decoration:none;
       border-bottom:1px solid transparent;
       font-family:var(--sans);
-      font-size:11px;
+      font-size:22px;
       letter-spacing:.1em;
       text-transform:uppercase;
     }
@@ -141,7 +141,7 @@ css: |
       background:transparent;
       color:var(--ink);
       font-family:var(--sans);
-      font-size:10px;
+      font-size:20px;
       letter-spacing:.12em;
       text-transform:uppercase;
       cursor:pointer;
@@ -216,7 +216,7 @@ css: |
       border:1px solid var(--ink);
       border-radius:0;
       font-family:var(--sans);
-      font-size:11px;
+      font-size:22px;
       line-height:1;
       letter-spacing:.1em;
       text-transform:uppercase;
@@ -239,7 +239,7 @@ css: |
     .meta div{display:flex;gap:8px;align-items:baseline}
     .meta dt{
       font-family:var(--sans);
-      font-size:10px;
+      font-size:20px;
       letter-spacing:.12em;
       text-transform:uppercase;
       color:var(--muted);
@@ -260,7 +260,7 @@ css: |
     .portrait figcaption{
       margin-top:10px;
       font-family:var(--sans);
-      font-size:10px;
+      font-size:20px;
       line-height:1.4;
       letter-spacing:.08em;
       text-transform:uppercase;
@@ -330,7 +330,7 @@ css: |
     .timeline-year{
       padding-top:6px;
       font-family:var(--sans);
-      font-size:11px;
+      font-size:22px;
       letter-spacing:.12em;
       text-transform:uppercase;
       color:var(--accent);
@@ -377,7 +377,7 @@ css: |
     }
     .index-num{
       font-family:var(--mono);
-      font-size:11px;
+      font-size:22px;
       color:var(--muted);
     }
     .index-icon{
@@ -441,7 +441,7 @@ css: |
       display:grid;
       gap:8px;
       font-family:var(--sans);
-      font-size:11px;
+      font-size:22px;
       letter-spacing:.1em;
       text-transform:uppercase;
       color:var(--muted);
@@ -465,7 +465,7 @@ css: |
       gap:10px;
       align-items:flex-start;
       font-family:var(--sans);
-      font-size:14px;
+      font-size:28px;
       letter-spacing:0;
       text-transform:none;
       color:var(--body);
@@ -571,7 +571,7 @@ css: |
       flex-direction:column;
       gap:4px;
       font-family:var(--sans);
-      font-size:12px;
+      font-size:24px;
       letter-spacing:.1em;
       text-transform:uppercase;
       color:var(--muted);
@@ -608,7 +608,7 @@ css: |
     .writing-meta{
       padding-top:4px;
       font-family:var(--mono);
-      font-size:12px;
+      font-size:24px;
       color:var(--muted);
     }
     .writing-item h3{
@@ -674,7 +674,7 @@ css: |
     }
     .audio-head span{
       font-family:var(--mono);
-      font-size:12px;
+      font-size:24px;
       color:var(--muted);
       white-space:nowrap;
     }
@@ -692,7 +692,7 @@ css: |
     .audio-item summary{
       cursor:pointer;
       font-family:var(--sans);
-      font-size:11px;
+      font-size:22px;
       letter-spacing:.1em;
       text-transform:uppercase;
       color:var(--accent);
@@ -724,7 +724,7 @@ css: |
       padding:12px 16px;
       border-top:1px solid var(--ink);
       font-family:var(--sans);
-      font-size:11px;
+      font-size:22px;
       letter-spacing:.08em;
       text-transform:uppercase;
       color:var(--muted);
@@ -766,7 +766,7 @@ css: |
       padding:6px 9px;
       border:1px solid var(--line);
       font-family:var(--sans);
-      font-size:10px;
+      font-size:20px;
       letter-spacing:.1em;
       text-transform:uppercase;
       color:var(--muted);
@@ -784,7 +784,7 @@ css: |
     }
     .footer-brand{
       font-family:var(--sans);
-      font-size:12px;
+      font-size:24px;
       color:var(--muted);
     }
     .footer-links{
@@ -793,20 +793,20 @@ css: |
       gap:18px;
       align-items:center;
       font-family:var(--sans);
-      font-size:12px;
+      font-size:24px;
     }
     .footer-links a{color:var(--ink);text-decoration:none}
     .footer-links a:hover{color:var(--accent)}
     .footer-links svg{width:40px;height:40px}
     .footer-links img{width:40px;height:40px;vertical-align:middle}
     .footer-note{
-      width:100%;
-      margin:8px 0 0;
+      margin:0;
       font-family:var(--sans);
-      font-size:10px;
+      font-size:20px;
       letter-spacing:.08em;
       text-transform:uppercase;
       color:var(--muted);
+      text-align:center;
     }
     .footer-note a{color:var(--ink);text-decoration:none}
     .not-found{
@@ -853,7 +853,7 @@ css: |
     .lightbox figcaption{
       padding-top:12px;
       font-family:var(--sans);
-      font-size:12px;
+      font-size:24px;
       letter-spacing:.08em;
       text-transform:uppercase;
       color:var(--muted);

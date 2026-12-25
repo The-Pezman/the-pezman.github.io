@@ -146,12 +146,12 @@ function summarizeOrcidPeerReview(summary) {
   const year = (dateBlock.year || {}).value || "";
   const reviewType = summary["review-type"] || "";
   const role = summary["reviewer-role"] || "";
-  const rawUrl = summary["review-url"] || "";
-  const url = typeof rawUrl === "string" ? rawUrl : rawUrl?.value || "";
-  const normalizedUrl = String(url || "").replace(/^http:\/\/dx\.doi\.org\//, "https://doi.org/");
-  const orcidPath = summary.path || "";
-  const fullUrl = normalizedUrl || (orcidPath ? `https://orcid.org${orcidPath}` : "");
-  const title = orgName || journal || "Peer review";
+    const rawUrl = summary["review-url"] || "";
+    const url = typeof rawUrl === "string" ? rawUrl : rawUrl?.value || "";
+    const normalizedUrl = String(url || "").replace(/^http:\/\/dx\.doi\.org\//, "https://doi.org/");
+    const orcidPath = summary.path || "";
+    const fullUrl = normalizedUrl || (orcidPath ? `https://orcid.org${orcidPath}` : "https://orcid.org/0000-0002-9667-9251");
+    const title = orgName || journal || "Peer review";
   return {
     title: String(title || ""),
     year: String(year || ""),
@@ -196,7 +196,6 @@ async function fetchOrcidPeerReviews(orcidId, token) {
     const reviews = [];
     for (const group of payload.group || []) {
       let summaries = group["peer-review-summary"] || [];
-      // Handle nested structure: group -> peer-review-group (array) -> peer-review-summary
       if (summaries.length === 0 && Array.isArray(group["peer-review-group"])) {
         for (const pg of group["peer-review-group"]) {
           summaries = summaries.concat(pg["peer-review-summary"] || []);
@@ -388,7 +387,7 @@ async function renderOrcid(fm, data) {
   reviews.forEach((review) => {
     const meta = [review.venue, review.role].filter(Boolean).map(e).join(" · ");
     const link = review.url
-      ? `<a class="text-link" href="${e(review.url)}">View review <span>→</span></a>`
+      ? `<a class="text-link" href="${e(review.url)}">View on ORCID <span>→</span></a>`
       : "";
     allItems.push({
       title: review.title,
@@ -626,8 +625,8 @@ class Builder {
       : "";
     return `<footer class="site-footer">
   <div class="footer-brand">© ${new Date().getFullYear()} ${name}</div>
-  <div class="footer-links">${linkedinLink}${orcidLink}${onairLink}</div>
   <p class="footer-note">Made with <a href="https://kilo.ai" target="_blank" rel="noopener noreferrer">Kilocode</a></p>
+  <div class="footer-links">${linkedinLink}${orcidLink}${onairLink}</div>
 </footer>`;
   }
 
