@@ -32,7 +32,7 @@ sections:
     icon: tutoring
     order: 2
     visible: true
-    description: "Subjects, experience, and testimonials."
+    description: "Subjects, Experience, and Testimonials"
   - id: public-speaking
     title: Public Speaking
     icon: speaking
@@ -120,7 +120,7 @@ max: 12
   years: 10
 :::
 
-Prices range from $60-80 per hour, depending on number of hours requested.
+<p class="pricing-note">Prices range from $60-80 per hour, depending on number of hours requested.</p>
 
 ### Testimonials
 

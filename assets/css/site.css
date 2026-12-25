@@ -734,6 +734,14 @@
       color:var(--muted);
       white-space:nowrap;
     }
+    .pricing-note{
+      max-width:70ch;
+      margin:24px auto 0;
+      font-size:clamp(1rem,1.6vw,1.25rem);
+      line-height:1.6;
+      text-align:center;
+      color:var(--body);
+    }
     .testimonial-list{
       display:grid;
       gap:32px;
