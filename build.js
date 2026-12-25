@@ -34,7 +34,7 @@ function iconSvg(name) {
   const icons = {
     home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg>',
     research: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h7M9 16h7"/></svg>',
-    speaking: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>',
+    speaking: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v3"/><path d="M10 5h4v2h-4z"/><path d="M5 7h14v2H5z"/><path d="M7 9v9h10V9"/><path d="M5 18h14v3H5z"/></svg>',
     voice: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M6 11v1a6 6 0 0 0 12 0v-1"/><path d="M12 18v3"/></svg>',
     spirit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-2 2-3 5-3 8 0 2.5 1.5 4 3 5 1.5-1 3-2.5 3-5 0-3-1-6-3-8z"/><path d="M12 16c-3 1-5 3-5 6 0 0 2-1 5-1s5 1 5 1c0-3-2-5-5-6z"/><path d="M6 16c-2 0-4 2-4 4s1 3 2 4"/><path d="M18 16c2 0 4 2 4 4s-1 3-2 4"/></svg>',
     music: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>',
@@ -617,11 +617,11 @@ class Builder {
       ? `<a href="${linkedin}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">${linkedinIcon()}</a>`
       : "";
     const orcidLink = orcid
-      ? `<a href="https://orcid.org/${orcid}" target="_blank" rel="noopener noreferrer" aria-label="ORCID profile">${orcidFavicon ? `<img src="${e(orcidFavicon)}" alt="" width="20" height="20">` : "ORCID"}</a>`
+      ? `<a href="https://orcid.org/${orcid}" target="_blank" rel="noopener noreferrer" aria-label="ORCID profile">${orcidFavicon ? `<img src="${e(assetUrl(orcidFavicon))}" alt="" width="20" height="20">` : "ORCID"}</a>`
       : "";
     const onairLink = onairUrl
       ? `<a href="${e(onairUrl)}" target="_blank" rel="noopener noreferrer" aria-label="onAir Networks profile">${
-          onairFavicon ? `<img src="${e(onairFavicon)}" alt="" width="20" height="20">` : "onAir"
+          onairFavicon ? `<img src="${e(assetUrl(onairFavicon))}" alt="" width="20" height="20">` : "onAir"
         }</a>`
       : "";
     return `<footer class="site-footer">
@@ -706,7 +706,6 @@ ${this.renderFooter()}
     const description = metadata.description || "";
     const hero = `<header class="page-hero">
   <div class="page-hero-bg" aria-hidden="true">${iconSvg(metadata.icon || "research")}</div>
-  <div class="page-hero-icon" data-reveal>${iconSvg(metadata.icon || "research")}</div>
   <div><h1>${e(title)}</h1><p>${e(description)}</p></div>
 </header>`;
     const content = `<div class="page-content">${contentHtml || '<p class="placeholder">No content yet.</p>'}</div>`;
