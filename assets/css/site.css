@@ -662,13 +662,13 @@
     }
     .video-embed{
       position:relative;
-      padding-bottom:56.25%;
-      height:0;
+      aspect-ratio:16 / 9;
       overflow:hidden;
       border:1px solid var(--ink);
       background:var(--paper-2);
-      max-width:720px;
+      max-width:640px;
       margin-inline:auto;
+      width:100%;
     }
     .video-embed iframe{
       position:absolute;
