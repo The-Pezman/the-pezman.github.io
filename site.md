@@ -146,15 +146,24 @@ max: 12
 <!-- id: voice-acting -->
 ## Voice Acting
 
-Building on my experience as a stage actor in high school and college, I have recorded voice acting demos that demonstrate my suitability for a 
+Building on my experience as a stage actor in high school and college, I have recorded voice acting demos that demonstrate my suitability for a wide variety
 
 ::: audio
 - title: "Instructional/Educational"
   src: "assets/audio/instructional.mp3"
-  role: "[Role / project]"
-  credits: "[Voice actor / engineer placeholder]"
+  role: "Demo Reel"
+  credits: "Voice Actor"
   transcript: |
-    This is a placeholder transcript. Replace it with a short description of the demo, the character, and the context.
+    To get to the active program or window, ensure that you maximize your viewfinder. You can find this over near the icon where your IP address is located. Once you navigate to your active program, ensure that you are logged into the main console - using the username and password provided to you in your email, upon registration.  Should you be unsuccessful at this stage, head on over to www.science.inc/help-me.
+
+:::
+
+### Testimonials
+
+::: testimonials
+- quote: "[Testimonial placeholder]"
+  author: "[Name]"
+  role: "[Role, organization]"
 :::
 
 <!-- id: spirituality -->

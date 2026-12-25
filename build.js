@@ -489,13 +489,19 @@ function renderAudio(data) {
       const title = e(entry.title || "");
       const src = e(assetUrl(entry.src || "assets/audio/placeholder.wav"));
       const duration = e(entry.duration || audioDuration(entry.src || "assets/audio/placeholder.wav"));
+      const role = e(entry.role || "");
       const credits = e(entry.credits || "");
       const transcript = entry.transcript ? mdHtml(entry.transcript) : "";
       const details = transcript ? `<details><summary>Transcript</summary>${transcript}</details>` : "";
       const creditsHtml = credits ? `<p class="audio-meta">${credits}</p>` : "";
+      const roleHtml = role ? `<p class="audio-role">${role}</p>` : "";
       return `<li class="audio-item">
-  <div class="audio-head"><h3>${title}</h3><span>${duration}</span></div>
-  <audio controls preload="none" src="${src}"></audio>
+  <div class="audio-head">
+    <h3>${title}</h3>
+    ${duration ? `<span class="audio-duration">${duration}</span>` : ""}
+    <audio controls preload="none" src="${src}"></audio>
+  </div>
+  ${roleHtml}
   ${creditsHtml}
   ${details}
 </li>`;

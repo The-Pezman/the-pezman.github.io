@@ -10,7 +10,7 @@
       --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
       --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
       --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-      --wrap:min(1500px,92vw);
+      --wrap:min(1800px,95vw);
     }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
@@ -632,9 +632,10 @@
     }
     .audio-head{
       display:flex;
-      justify-content:space-between;
+      justify-content:center;
       gap:24px;
-      align-items:baseline;
+      align-items:center;
+      flex-wrap:wrap;
       margin-bottom:12px;
     }
     .audio-head h3{
@@ -643,7 +644,7 @@
       line-height:1.15;
       font-weight:500;
     }
-    .audio-head span{
+    .audio-duration{
       font-family:var(--mono);
       font-size:24px;
       color:var(--muted);
@@ -685,12 +686,17 @@
     .audio-meta{
       margin:8px 0 0;
       color:var(--muted);
-      font-size:.95rem;
+      font-size:1.1rem;
     }
     .audio-item details{
       margin-top:12px;
       color:var(--body);
-      font-size:.95rem;
+      font-size:1.1rem;
+    }
+    .audio-role{
+      margin:0 0 8px;
+      font-size:1.1rem;
+      color:var(--body);
     }
     .audio-item summary{
       cursor:pointer;
