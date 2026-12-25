@@ -318,33 +318,26 @@ function renderTimeline(data) {
       const meta = [org, location].filter(Boolean).join(" · ");
       const description = entry.description ? mdHtml(entry.description) : "";
       const url = entry.url || "";
-      const link = url ? `<a class="text-link" href="${e(url)}">View details <span>→</span></a>` : "";
       const videoUrl = String(entry.video || "").trim();
       const videoId = videoUrl.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/)?.[1] || "";
       const video = videoId
         ? `<div class="video-embed"><iframe src="https://www.youtube.com/embed/${videoId}" title="${title}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`
         : "";
-      if (video) {
-        return `<li class="audio-item">
-  <div class="audio-head">
-    <h3>${title}</h3>
-    ${video}
-    ${entry.duration ? `<span class="audio-duration">${e(entry.duration)}</span>` : ""}
+      const linkTarget = videoId ? `https://www.youtube.com/watch?v=${videoId}` : url;
+      const titleHtml = linkTarget
+        ? `<a class="entry-title-link" href="${e(linkTarget)}" target="_blank">${title}</a>`
+        : title;
+      return `<li class="entry-item">
+  <div class="entry-head">
+    <h3>${titleHtml}</h3>
+    ${entry.year ? `<span class="entry-date">${e(entry.year)}</span>` : ""}
   </div>
-  ${meta ? `<p class="audio-meta">${meta}</p>` : ""}
-  ${description}${entry.url ? `<a class="text-link" href="${e(entry.url)}">View details <span>→</span></a>` : ""}
-</li>`;
-      }
-      return `<li class="timeline-item">
-  ${entry.year ? `<time class="timeline-year">${e(entry.year)}</time>` : ""}
-  <div class="timeline-body">
-    ${title ? `<h3>${title}</h3>` : ""}
-    ${meta ? `<p class="timeline-meta">${meta}</p>` : ""}
-    ${description}${link}
-  </div>
+  ${meta ? `<p class="entry-meta">${e(meta)}</p>` : ""}
+  ${description ? `<div class="entry-desc">${description}</div>` : ""}
+  ${video}
 </li>`;
     });
-  return `<ol class="timeline">${items.join("")}</ol>`;
+  return `<ol class="entry-list">${items.join("")}</ol>`;
 }
 
 function renderFeatured(data) {
