@@ -324,11 +324,20 @@ function renderTimeline(data) {
       const video = videoId
         ? `<div class="timeline-video"><div class="video-embed"><iframe src="https://www.youtube.com/embed/${videoId}" title="${title}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>`
         : "";
-      return `<li class="timeline-item${video ? " has-video" : ""}">
-  ${video ? "" : `<time class="timeline-year">${e(entry.year || "")}</time>`}
-  ${video}
+      if (video) {
+        return `<li class="timeline-item has-video">
+  <div class="audio-head">
+    <h3>${title}</h3>
+    ${video}
+    ${entry.duration ? `<span class="audio-duration">${e(entry.duration)}</span>` : ""}
+  </div>
+  ${meta ? `<p class="audio-meta">${meta}</p>` : ""}
+  ${description}${link}
+</li>`;
+      }
+      return `<li class="timeline-item">
+  <time class="timeline-year">${e(entry.year || "")}</time>
   <div class="timeline-body">
-    ${video ? `<time class="timeline-year">${e(entry.year || "")}</time>` : ""}
     ${title ? `<h3>${title}</h3>` : ""}
     ${meta ? `<p class="timeline-meta">${meta}</p>` : ""}
     ${description}${link}
