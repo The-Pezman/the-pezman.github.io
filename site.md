@@ -542,13 +542,13 @@ css: |
     .page-hero-icon svg{width:64px;height:64px}
     .page-hero h1{
       max-width:14ch;
-      margin:0 0 16px;
+      margin:0 auto 16px;
       font-size:clamp(2.8rem,6vw,5.2rem);
       line-height:.92;
       letter-spacing:-.04em;
       font-weight:500;
     }
-    .page-hero p{max-width:60ch;margin:0;color:var(--body)}
+    .page-hero p{max-width:60ch;margin:0 auto;color:var(--body)}
     .page-content{
       width:min(100% - 40px,var(--wrap));
       margin-inline:auto;
