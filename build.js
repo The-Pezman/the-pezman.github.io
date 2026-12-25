@@ -149,7 +149,9 @@ function summarizeOrcidPeerReview(summary) {
     const rawUrl = summary["review-url"] || "";
     const url = typeof rawUrl === "string" ? rawUrl : rawUrl?.value || "";
     const normalizedUrl = String(url || "").replace(/^http:\/\/dx\.doi\.org\//, "https://doi.org/");
-    const fullUrl = normalizedUrl || "https://orcid.org/0000-0002-9667-9251";
+    const issnUrl = reviewGroupId.replace(/^issn:/i, "");
+    const issnUrlFull = issnUrl ? `https://portal.issn.org/resource/ISSN/${issnUrl}` : "";
+    const fullUrl = normalizedUrl || issnUrlFull || "";
     const title = orgName || journal || "Peer review";
   return {
     title: String(title || ""),
@@ -386,7 +388,7 @@ async function renderOrcid(fm, data) {
   reviews.forEach((review) => {
     const meta = [review.venue, review.role].filter(Boolean).map(e).join(" · ");
     const link = review.url
-      ? `<a class="text-link" href="${e(review.url)}">View on ORCID <span>→</span></a>`
+      ? `<a class="text-link" href="${e(review.url)}">View journal <span>→</span></a>`
       : "";
     allItems.push({
       title: review.title,
