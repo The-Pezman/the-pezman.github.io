@@ -226,15 +226,12 @@
     .section + .section{border-top:1px solid var(--line)}
     .section-heading{
       display:flex;
-      flex-direction:column;
       align-items:center;
-      gap:8px;
+      gap:12px;
       margin-bottom:clamp(24px,4vw,44px);
-      text-align:center;
     }
     .section-heading > div{
-      flex:none;
-      width:100%;
+      flex:1;
       text-align:center;
     }
     .section-heading h2{
@@ -247,12 +244,12 @@
     }
     .section-heading p{
       margin:0;
-      text-align:center;
       font-size:1rem;
       color:var(--muted);
     }
     .orcid-link{
-      margin:0 0 16px;
+      margin:0;
+    }
       text-align:center;
     }
     .orcid-status-inline{
@@ -531,9 +528,8 @@
     }
     .entry-head{
       display:flex;
-      flex-direction:column;
-      align-items:flex-start;
-      gap:4px;
+      align-items:baseline;
+      gap:16px;
       margin-bottom:8px;
       min-width:0;
     }
@@ -545,15 +541,14 @@
       text-align:left;
       overflow-wrap:anywhere;
       hyphens:auto;
-      width:100%;
     }
     .entry-date{
-      display:block;
       font-family:var(--mono);
       font-size:24px;
       color:var(--muted);
       white-space:nowrap;
-      text-align:left;
+      flex-shrink:0;
+      text-align:right;
     }
     .entry-meta{
       margin:0 0 8px;
@@ -992,7 +987,6 @@
       .index-grid{grid-template-columns:1fr}
       .timeline-item{grid-template-columns:1fr;gap:8px;padding-left:20px}
       .timeline-year{padding-top:0}
-      .entry-date{text-align:left}
       .site-footer{align-items:flex-start}
     }
     @media (prefers-reduced-motion:reduce){
