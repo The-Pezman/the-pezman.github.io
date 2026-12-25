@@ -125,9 +125,13 @@ css: |
       min-height:76px;
       display:flex;
       align-items:center;
+      justify-content:space-between;
       gap:24px;
       padding:12px 0;
+      position:relative;
     }
+    .wordmark{position:absolute;left:50%;transform:translateX(-50%)}
+    .nav{margin-left:auto}
     .wordmark{
       font-family:var(--serif);
       font-size:40px;
