@@ -492,24 +492,28 @@ css: |
       color:var(--muted);
     }
     .page-hero-bg{
-      position:absolute;
-      right:-40px;
+      position:fixed;
+      left:50%;
       top:50%;
-      transform:translateY(-50%);
-      width:320px;
-      height:320px;
-      opacity:.06;
-      filter:grayscale(1) brightness(.4);
+      transform:translate(-50%,-50%);
+      width:600px;
+      height:600px;
+      opacity:.04;
+      filter:grayscale(1) brightness(.35);
       pointer-events:none;
       z-index:0;
     }
     .page-hero-bg svg{width:100%;height:100%}
     .page-hero{
       position:relative;
-      overflow:hidden;
+      overflow:visible;
       z-index:1;
     }
     .page-hero > *:not(.page-hero-bg){
+      position:relative;
+      z-index:1;
+    }
+    main{
       position:relative;
       z-index:1;
     }
