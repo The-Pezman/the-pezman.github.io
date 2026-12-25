@@ -424,10 +424,9 @@ class Builder {
   }
 
   renderContact() {
-    const email = e(this.fm.contact_email || "");
     const endpoint = process.env.FORMSPREE_ENDPOINT || this.fm.form_endpoint || "";
     const form = endpoint
-      ? `<form class="contact-form" action="${e(endpoint)}" method="POST" data-email="${e(email)}">
+      ? `<form class="contact-form" action="${e(endpoint)}" method="POST">
   <div class="form-row">
     <label>Name <input type="text" name="name" autocomplete="name" required></label>
     <label>Email <input type="email" name="email" autocomplete="email" required></label>
@@ -437,12 +436,11 @@ class Builder {
   <button class="btn btn-primary" type="submit">Send message</button>
   <p class="form-status" role="status" aria-live="polite"></p>
 </form>`
-      : '<div class="contact-notice"><p>The form endpoint is not configured yet. You can email me directly.</p></div>';
+      : '<div class="contact-notice"><p>The contact form is temporarily unavailable. Please try again later.</p></div>';
     return `<div class="contact-inner">
-  <div class="contact-copy"><p class="eyebrow">Contact</p><h2>Get in touch</h2><p>For collaborations, press, speaking, or project inquiries, send a message or email me directly.</p></div>
+  <div class="contact-copy"><p class="eyebrow">Contact</p><h2>Get in touch</h2><p>For collaborations, press, speaking, or project inquiries, send a message.</p></div>
   <div class="contact-form-wrap">
     ${form}
-    <p class="mailto-fallback">Prefer email? <a href="mailto:${email}">${email}</a></p>
   </div>
 </div>`;
   }
@@ -465,18 +463,24 @@ class Builder {
 
   renderFooter() {
     const name = e(this.fm.name || "[Your Name]");
-    const email = e(this.fm.contact_email || "");
     const linkedin = e(this.fm.linkedin_url || "");
     const orcid = e(this.fm.orcid || "");
+    const onairUrl = this.fm.onair_url || "";
+    const onairFavicon = this.fm.onair_favicon || "";
     const linkedinLink = linkedin
       ? `<a href="${linkedin}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">${linkedinIcon()}</a>`
       : "";
     const orcidLink = orcid
       ? `<a href="https://orcid.org/${orcid}" target="_blank" rel="noopener noreferrer">ORCID</a>`
       : "";
+    const onairLink = onairUrl
+      ? `<a href="${e(onairUrl)}" target="_blank" rel="noopener noreferrer" aria-label="onAir Networks profile">${
+          onairFavicon ? `<img src="${e(onairFavicon)}" alt="" width="20" height="20">` : "onAir"
+        }</a>`
+      : "";
     return `<footer class="site-footer">
   <div class="footer-brand">© ${new Date().getFullYear()} ${name}</div>
-  <div class="footer-links"><a href="mailto:${email}">${email}</a>${linkedinLink}${orcidLink}</div>
+  <div class="footer-links">${linkedinLink}${orcidLink}${onairLink}</div>
   <p class="footer-note">Static site · built from one markdown file</p>
 </footer>`;
   }

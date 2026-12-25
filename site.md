@@ -1,10 +1,10 @@
 ---
-name: "[Your Name]"
-title: "[Your Name] — Research, Writing & Performance"
+name: "Jeremy Pesner"
+title: "Jeremy Pesner — Research, Writing & Performance"
 description: "A personal site covering research, writing, speaking, voice work, spirituality, art, music, and modeling."
 orcid: "0000-0002-9667-9251"
-contact_email: "jp659@georgetown.edu"
 linkedin_url: "https://linkedin.com/in/jeremypesner"
+onair_url: "https://onair.cc/jeremy-pesner"
 form_endpoint: ""
 tagline: "Research, performance, and making."
 intro: "I’m a researcher, writer, speaker, and performer. This site gathers my work across fields — and the people I collaborate with."
@@ -770,6 +770,7 @@ css: |
     .footer-links a{color:var(--ink);text-decoration:none}
     .footer-links a:hover{color:var(--accent)}
     .footer-links svg{width:20px;height:20px}
+    .footer-links img{width:20px;height:20px;vertical-align:middle}
     .footer-note{
       width:100%;
       margin:8px 0 0;

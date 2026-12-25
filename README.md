@@ -34,7 +34,7 @@ If ORCID credentials are absent, the build reads the public ORCID API and refres
 
 ## Form
 
-The contact form uses Formspree and posts to the configured endpoint. Without an endpoint, it renders a notice and a `mailto:` fallback. The destination is `jp659@georgetown.edu`.
+The contact form posts to the configured Formspree endpoint. Without an endpoint, it renders a notice and no form. Email addresses are not rendered anywhere on the site.
 
 ## Notes
 
