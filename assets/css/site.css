@@ -498,7 +498,7 @@
     .page-content{
       width:min(100% - 40px,var(--wrap));
       margin-inline:auto;
-      padding:0 0 clamp(56px,8vw,104px);
+      padding:0 0 clamp(28px,4vw,52px);
     }
     .page-content > *:first-child{margin-top:0}
     .orcid-block{
@@ -820,7 +820,7 @@
       gap:4px 32px;
       align-items:flex-start;
       justify-content:space-between;
-      padding:8px 20px 48px;
+      padding:4px 20px 48px;
       border-top:1px solid var(--line);
     }
     .footer-brand{
@@ -856,11 +856,18 @@
       text-align:center;
       width:100%;
     }
-    .footer-contact .contact-inner{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start;justify-content:center}
-    .footer-contact .contact-copy{flex:0 0 260px;text-align:left}
-    .footer-contact .contact-copy h2{font-size:clamp(1.5rem,3vw,2rem);margin:0 0 8px}
-    .footer-contact .contact-copy p{font-size:clamp(1rem,2vw,1.2rem);margin:0;color:var(--muted)}
-    .footer-contact .contact-form-wrap{flex:1;width:100%;max-width:560px}
+    .footer-contact .contact-inner{
+      display:grid;
+      grid-template-columns:minmax(0,260px) minmax(0,560px);
+      gap:16px;
+      align-items:start;
+      justify-content:center;
+    }
+    .footer-contact .contact-copy{text-align:left}
+    .footer-contact .contact-copy h2{font-size:clamp(1.35rem,2.6vw,1.85rem);margin:0 0 4px}
+    .footer-contact .contact-copy p{font-size:clamp(.95rem,1.8vw,1.05rem);line-height:1.4;margin:0;color:var(--muted)}
+    .footer-contact .contact-form-wrap{width:100%;max-width:560px}
+    .footer-contact .contact-notice{padding:12px}
     .footer-contact .contact-form{display:flex;flex-direction:column;gap:12px}
     .footer-contact .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
     .footer-contact input,.footer-contact textarea{width:100%;padding:8px 12px;border:1px solid var(--line);background:var(--paper);font-family:inherit;font-size:1rem}
@@ -979,6 +986,8 @@
       .hero-copy h1{font-size:clamp(2.7rem,14vw,4.5rem)}
       .form-row{grid-template-columns:1fr}
       .footer-contact .form-row{grid-template-columns:1fr}
+      .footer-contact .contact-inner{grid-template-columns:1fr}
+      .footer-contact .contact-form{gap:8px}
       .index-grid{grid-template-columns:1fr}
       .timeline-item{grid-template-columns:1fr;gap:8px;padding-left:20px}
       .timeline-year{padding-top:0}
