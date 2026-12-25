@@ -489,7 +489,7 @@
     .page-hero h1{
       max-width:14ch;
       margin:0 auto 16px;
-      font-size:clamp(2.8rem,6vw,5.2rem);
+      font-size:clamp(3rem,6vw,5.6rem);
       line-height:.92;
       letter-spacing:-.04em;
       font-weight:500;
