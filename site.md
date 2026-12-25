@@ -135,7 +135,7 @@ css: |
       text-decoration:none;
       white-space:nowrap;
       display:inline-flex;
-      align-items:flex-end;
+      align-items:center;
       gap:8px;
     }
     .wordmark-img{
@@ -257,13 +257,14 @@ css: |
     .meta dd{margin:0;font-size:.95rem}
     .portrait{
       margin:0;
-      justify-self:end;
+      justify-self:center;
       width:min(100%,390px);
     }
     .portrait img{
       width:100%;
       aspect-ratio:4/5;
       object-fit:cover;
+      object-position:top;
       border:1px solid #b9ae9b;
       background:var(--paper-2);
     }
@@ -895,7 +896,7 @@ css: |
     }
     @media (max-width:900px){
       .home-hero{grid-template-columns:1fr;gap:44px}
-      .portrait{justify-self:start;width:min(100%,360px)}
+      .portrait{justify-self:center;width:min(100%,360px)}
       .page-hero{grid-template-columns:1fr;gap:20px}
       .page-hero-icon{width:100px;height:100px}
       .section-heading{grid-template-columns:1fr;align-items:start}
