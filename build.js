@@ -807,9 +807,8 @@ ${this.renderFooter()}
     const description = metadata.description || "";
     const icon = iconSvg(metadata.icon || "research");
     const iconHtml = `<div class="page-hero-icon-side" aria-hidden="true">${icon}</div>`;
-    const isSpeaking = sectionId === "public-speaking";
     const hero = `<header class="page-hero">
-  ${isSpeaking ? "" : `<div class="page-hero-bg" aria-hidden="true">${icon}</div>`}
+  <div class="page-hero-bg" aria-hidden="true">${icon}</div>
   ${iconHtml}
   <div><h1>${e(title)}</h1><p>${e(description)}</p></div>
   ${iconHtml}
