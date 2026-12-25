@@ -232,6 +232,9 @@
     }
     .section-heading > div{
       flex:1;
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
       text-align:center;
     }
     .section-heading h2{
@@ -537,6 +540,8 @@
       min-width:0;
     }
     .entry-head h3{
+      flex:1;
+      min-width:0;
       margin:0;
       font-size:clamp(1.2rem,2vw,1.6rem);
       line-height:1.15;
@@ -546,12 +551,12 @@
       hyphens:auto;
     }
     .entry-date{
+      margin-left:auto;
       font-family:var(--mono);
       font-size:24px;
       color:var(--muted);
       white-space:nowrap;
       flex-shrink:0;
-      text-align:right;
     }
     .entry-meta{
       margin:0 0 8px;
