@@ -4,10 +4,10 @@ title: "Jeremy Pesner — Research, Writing & Performance"
 description: "A personal site covering research, writing, speaking, voice work, spirituality, art, music, and modeling."
 orcid: "0000-0002-9667-9251"
 linkedin_url: "https://linkedin.com/in/jeremypesner"
-linkedin_favicon: "assets/images/linkedin-favicon.ico"
+linkedin_favicon: "assets/images/linkedin-favicon.png"
 onair_url: "https://onair.cc/jeremy-pesner"
-onair_favicon: "assets/images/onair-favicon.ico"
-orcid_favicon: "assets/images/orcid-favicon.ico"
+onair_favicon: "assets/images/onair-favicon.png"
+orcid_favicon: "assets/images/orcid-favicon.png"
 form_endpoint: ""
 tagline: "Research, performance, and making."
 intro: "I’m a researcher, writer, speaker, and performer. This site gathers my work across fields — and the people I collaborate with."
@@ -799,9 +799,9 @@ css: |
       font-size:24px;
     }
     .footer-links a{color:var(--ink);text-decoration:none;position:relative;display:inline-flex;align-items:center}
-    .footer-links a::after{content:"";position:absolute;inset:0;background:var(--accent);mix-blend-mode:multiply;opacity:0;transition:opacity .35s ease;pointer-events:none}
-    .footer-links a:hover::after{opacity:.4}
-    .footer-links img{width:40px;height:40px;vertical-align:middle}
+    .footer-links img{width:48px;height:48px;vertical-align:middle;position:relative;z-index:1}
+    .icon-mask{position:absolute;inset:0;background:var(--accent);mask-size:contain;-webkit-mask-size:contain;mask-position:center;-webkit-mask-position:center;mask-repeat:no-repeat;-webkit-mask-repeat:no-repeat;opacity:0;transition:opacity .35s ease;pointer-events:none}
+    .footer-links a:hover .icon-mask{opacity:.45}
     .footer-note{
       margin:0;
       font-family:var(--sans);

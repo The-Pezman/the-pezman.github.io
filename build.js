@@ -509,6 +509,15 @@ function renderTechniques(data) {
   return `<ol class="technique-list">${items.join("")}</ol>`;
 }
 
+function faviconLink(href, label, favicon, fallback) {
+  const src = favicon ? e(assetUrl(favicon)) : "";
+  const img = src ? `<img src="${src}" alt="" width="48" height="48">` : fallback;
+  const mask = src
+    ? `<span class="icon-mask" style="mask-image:url('${src}');-webkit-mask-image:url('${src}');"></span>`
+    : "";
+  return `<a href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${e(label)}" class="footer-icon-link">${img}${mask}</a>`;
+}
+
 class Builder {
   constructor(fm, sections, components) {
     this.fm = fm;
@@ -611,15 +620,13 @@ class Builder {
     const onairUrl = this.fm.onair_url || "";
     const onairFavicon = this.fm.onair_favicon || "";
     const linkedinLink = linkedin
-      ? `<a href="${linkedin}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">${linkedinFavicon ? `<img src="${e(assetUrl(linkedinFavicon))}" alt="" width="20" height="20">` : "LinkedIn"}</a>`
+      ? faviconLink(linkedin, "LinkedIn profile", linkedinFavicon, "LinkedIn")
       : "";
     const orcidLink = orcid
-      ? `<a href="https://orcid.org/${orcid}" target="_blank" rel="noopener noreferrer" aria-label="ORCID profile">${orcidFavicon ? `<img src="${e(assetUrl(orcidFavicon))}" alt="" width="20" height="20">` : "ORCID"}</a>`
+      ? faviconLink(`https://orcid.org/${orcid}`, "ORCID profile", orcidFavicon, "ORCID")
       : "";
     const onairLink = onairUrl
-      ? `<a href="${e(onairUrl)}" target="_blank" rel="noopener noreferrer" aria-label="onAir Networks profile">${
-          onairFavicon ? `<img src="${e(assetUrl(onairFavicon))}" alt="" width="20" height="20">` : "onAir"
-        }</a>`
+      ? faviconLink(e(onairUrl), "onAir Networks profile", onairFavicon, "onAir")
       : "";
     return `<footer class="site-footer">
   <div class="footer-brand">© ${new Date().getFullYear()} ${name}</div>
