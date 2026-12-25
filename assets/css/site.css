@@ -226,16 +226,15 @@
     .section + .section{border-top:1px solid var(--line)}
     .section-heading{
       display:flex;
+      flex-direction:column;
       align-items:center;
-      gap:8px;
+      gap:4px;
       margin-bottom:clamp(24px,4vw,44px);
+      text-align:center;
     }
     .section-heading > div{
-      flex:1;
-      display:flex;
-      flex-wrap:wrap;
-      justify-content:center;
-      text-align:center;
+      flex:none;
+      width:100%;
     }
     .section-heading h2{
       margin:0;
@@ -252,14 +251,11 @@
       color:var(--muted);
     }
     .orcid-meta{
-      display:flex;
-      flex-direction:column;
-      align-items:flex-end;
-      gap:4px;
+      width:100%;
+      display:block;
       text-align:right;
     }
     .orcid-meta a{color:var(--ink);text-decoration:none}
-    .orcid-link a{color:var(--ink);text-decoration:none}
     .orcid-status-inline{
       margin:0;
       white-space:nowrap;
