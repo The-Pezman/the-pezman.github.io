@@ -278,18 +278,6 @@
       background:var(--paper);
       border:2px solid var(--accent);
     }
-    .timeline-item.has-video{
-      grid-template-columns:minmax(0,480px) minmax(0,1fr);
-      gap:32px;
-      align-items:start;
-    }
-    .timeline-item.has-video .timeline-video{
-      max-width:480px;
-    }
-    .timeline-item.has-video .timeline-year{
-      display:block;
-      margin-bottom:8px;
-    }
     .timeline-body h3{
       margin:0 0 6px;
       font-size:clamp(1.25rem,2vw,1.65rem);

@@ -62,7 +62,7 @@ sections:
     icon: model
     order: 7
     visible: true
-    description: "Portfolios, campaigns, and images from the studio."
+    description: "A classic look suitable for all sorts of positions and setups."
 ---
 
 <!-- id: home -->

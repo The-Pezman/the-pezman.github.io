@@ -322,10 +322,10 @@ function renderTimeline(data) {
       const videoUrl = String(entry.video || "").trim();
       const videoId = videoUrl.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/)?.[1] || "";
       const video = videoId
-        ? `<div class="timeline-video"><div class="video-embed"><iframe src="https://www.youtube.com/embed/${videoId}" title="${title}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>`
+        ? `<div class="video-embed"><iframe src="https://www.youtube.com/embed/${videoId}" title="${title}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`
         : "";
       if (video) {
-        return `<li class="timeline-item has-video">
+        return `<li class="audio-item">
   <div class="audio-head">
     <h3>${title}</h3>
     ${video}
