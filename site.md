@@ -119,7 +119,7 @@ max: 12
   description: "A brief research project I undertook to understand the state of knowledge about AI's role in international development."
 - title: "Stealth Mode Nation: The 450 Israeli Startups You Haven’t Heard About - Haaretz"
   url: "https://www.haaretz.com/israel-news/business/2018-07-02/ty-article/the-450-israeli-startups-you-havent-heard-about/0000017f-db5f-d856-a37f-ffdfa83f0000"
-  year: 2020
+  year: 2017
   description: "An article I published summarizing the research I undertook as part of Start-Up Nation Central"
 :::
 
@@ -158,11 +158,13 @@ I have given several talks on various topics within my profession, including sci
 - title: "[Talk title placeholder]"
   event: "[Event or organization]"
   location: "[City, Country]"
+  year: 2026
   video: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
   description: "Optional note about the talk."
 - title: "[Talk title placeholder]"
   event: "[Event or organization]"
   location: "[City, Country]"
+  year: 2025
   description: "Another talk."
 :::
 
