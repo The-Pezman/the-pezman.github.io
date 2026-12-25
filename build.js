@@ -385,50 +385,53 @@ async function renderOrcid(fm, data) {
 
   const allItems = [];
   works.forEach((work) => {
-    const meta = [work.type, work.venue].filter(Boolean).map(e).join(" · ");
-    const link = work.url
-      ? `<a class="text-link" href="${e(work.url)}">View publication <span>→</span></a>`
-      : "";
+    const meta = [work.type, work.venue].filter(Boolean).join(" · ");
     allItems.push({
       title: work.title,
       year: work.year,
-      meta,
-      link,
-      html: `<li class="orcid-item">
-  <div class="orcid-meta">${meta}<span>${e(work.year)}</span></div>
-  <div><h3>${e(work.title)}</h3>${link}</div>
-</li>`,
+      html: renderEntryItem({ title: work.title, year: work.year, meta, url: work.url, linkLabel: "View publication" }),
     });
   });
   reviews.forEach((review) => {
-    const meta = [review.venue, review.role].filter(Boolean).map(e).join(" · ");
-    const link = review.url
-      ? `<a class="text-link" href="${e(review.url)}">View journal <span>→</span></a>`
-      : "";
+    const meta = [review.venue, review.role].filter(Boolean).join(" · ");
     allItems.push({
       title: review.title,
       year: review.year,
-      meta,
-      link,
-      html: `<li class="orcid-item">
-  <div class="orcid-meta">${meta}<span>${e(review.year)}</span></div>
-  <div><h3>${e(review.title)}</h3>${link}</div>
-</li>`,
+      html: renderEntryItem({ title: review.title, year: review.year, meta, url: review.url, linkLabel: "View journal" }),
     });
   });
   allItems.sort((a, b) => String(b.year || "").localeCompare(String(a.year || "")) || a.title.localeCompare(b.title));
   const itemsHtml = allItems.slice(0, maxItems).map((item) => item.html).join("");
   const totalShown = allItems.slice(0, maxItems).length;
-  const emptyMsg = totalShown === 0 ? '<li class="orcid-empty">No public academic works or peer reviews are available on this ORCID record yet.</li>' : "";
+  const emptyMsg = totalShown === 0 ? '<li class="entry-empty">No public academic works or peer reviews are available on this ORCID record yet.</li>' : "";
   return (
     '<section class="orcid-block">' +
     '<div class="section-heading">' +
     "<div><h2>Academic writing</h2></div>" +
     `<p class="orcid-status orcid-status-inline">${e(statusBits.join(" · "))} · <a href="https://orcid.org/${e(orcidId)}" target="_blank" rel="noopener noreferrer">View full ORCID record <span>→</span></a></p>` +
     "</div>" +
-    `<ol class="orcid-list">${itemsHtml}${emptyMsg}</ol>` +
+    `<ol class="entry-list">${itemsHtml}${emptyMsg}</ol>` +
     "</section>"
   );
+}
+
+function renderEntryItem({ title, year, meta, description, url, linkLabel }) {
+  const titleHtml = e(title || "");
+  const yearHtml = e(year || "");
+  const metaHtml = meta ? `<p class="entry-meta">${e(meta)}</p>` : "";
+  const descriptionHtml = description ? `<div class="entry-desc">${description}</div>` : "";
+  const link = url
+    ? `<a class="text-link entry-link" href="${e(url)}">${e(linkLabel || "Read more")} <span>→</span></a>`
+    : "";
+  return `<li class="entry-item">
+  <div class="entry-head">
+    <h3>${titleHtml}</h3>
+    <span class="entry-date">${yearHtml}</span>
+  </div>
+  ${metaHtml}
+  ${descriptionHtml}
+  ${link}
+</li>`;
 }
 
 function renderWriting(data) {
@@ -436,17 +439,17 @@ function renderWriting(data) {
   const entries = data.filter((entry) => entry && typeof entry === "object");
   entries.sort((a, b) => String(b.year || "").localeCompare(String(a.year || "")));
   const items = entries.map((entry) => {
-    const title = e(entry.title || "");
-    const year = e(entry.year || "");
     const description = entry.description ? mdHtml(entry.description) : "";
-    const url = entry.url || "";
-    const link = url ? `<a class="text-link" href="${e(url)}">Read more <span>→</span></a>` : "";
-    return `<li class="writing-item">
-  <div class="writing-meta">${year}</div>
-  <div><h3>${title}</h3>${description}${link}</div>
-</li>`;
+    return renderEntryItem({
+      title: entry.title || "",
+      year: entry.year || "",
+      meta: "",
+      description,
+      url: entry.url || "",
+      linkLabel: "Read more",
     });
-  return `<ol class="writing-list">${items.join("")}</ol>`;
+  });
+  return `<ol class="entry-list">${items.join("")}</ol>`;
 }
 
 function renderReview(data) {
@@ -454,20 +457,20 @@ function renderReview(data) {
   const entries = data.filter((entry) => entry && typeof entry === "object");
   entries.sort((a, b) => String(b.year || "").localeCompare(String(a.year || "")));
   const items = entries.map((entry) => {
-    const title = e(entry.title || "");
-    const year = e(entry.year || "");
-    const venue = e(entry.venue || "");
-    const role = e(entry.role || "");
+    const venue = entry.venue || "";
+    const role = entry.role || "";
     const description = entry.description ? mdHtml(entry.description) : "";
-    const url = entry.url || "";
-    const link = url ? `<a class="text-link" href="${e(url)}">View review <span>→</span></a>` : "";
-    const meta = [venue, role].filter(Boolean).map(e).join(" · ");
-    return `<li class="writing-item">
-  <div class="writing-meta">${year}</div>
-  <div><h3>${title}</h3>${meta ? `<p class="timeline-meta">${e(meta)}</p>` : ""}${description}${link}</div>
-</li>`;
+    const meta = [venue, role].filter(Boolean).join(" · ");
+    return renderEntryItem({
+      title: entry.title || "",
+      year: entry.year || "",
+      meta,
+      description,
+      url: entry.url || "",
+      linkLabel: "View review",
+    });
   });
-  return `<ol class="writing-list">${items.join("")}</ol>`;
+  return `<ol class="entry-list">${items.join("")}</ol>`;
 }
 
 function audioDuration(src) {
