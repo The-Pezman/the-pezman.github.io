@@ -468,16 +468,14 @@
       flex-wrap:wrap;
     }
     .page-hero-icon-side{
-      width:64px;
-      height:64px;
+      width:96px;
+      height:96px;
       display:grid;
       place-items:center;
-      border:1.5px solid var(--ink);
-      background:var(--paper-2);
       color:var(--ink);
       flex-shrink:0;
     }
-    .page-hero-icon-side svg{width:32px;height:32px}
+    .page-hero-icon-side svg{width:64px;height:64px}
     .page-hero > *:not(.page-hero-bg){
       position:relative;
       z-index:1;
@@ -669,6 +667,8 @@
       overflow:hidden;
       border:1px solid var(--ink);
       background:var(--paper-2);
+      max-width:720px;
+      margin-inline:auto;
     }
     .video-embed iframe{
       position:absolute;

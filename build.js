@@ -749,10 +749,10 @@ ${this.renderFooter()}
     const metadata = this.fm.sections.find((item) => item.id === sectionId) || {};
     const title = metadata.title || section.title || sectionId;
     const description = metadata.description || "";
-    const isSpeaking = sectionId === "public-speaking";
     const icon = iconSvg(metadata.icon || "research");
-    const iconHtml = isSpeaking ? "" : `<div class="page-hero-icon-side" aria-hidden="true">${icon}</div>`;
-    const hero = `<header class="page-hero${isSpeaking ? " no-icon" : ""}">
+    const iconHtml = `<div class="page-hero-icon-side" aria-hidden="true">${icon}</div>`;
+    const isSpeaking = sectionId === "public-speaking";
+    const hero = `<header class="page-hero">
   ${isSpeaking ? "" : `<div class="page-hero-bg" aria-hidden="true">${icon}</div>`}
   ${iconHtml}
   <div><h1>${e(title)}</h1><p>${e(description)}</p></div>
