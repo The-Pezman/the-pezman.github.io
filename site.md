@@ -1,6 +1,6 @@
 ---
-name: "Jeremy Pesner"
-title: "Jeremy Pesner — Research, Writing & Performance"
+name: "Jeremy Pez Pesner"
+title: "Jeremy Pez Pesner — Research, Writing & Performance"
 description: "A personal site covering research, writing, speaking, voice work, spirituality, art, music, and modeling."
 orcid: "0000-0002-9667-9251"
 linkedin_url: "https://linkedin.com/in/jeremypesner"
@@ -134,6 +134,14 @@ css: |
       letter-spacing:-.02em;
       text-decoration:none;
       white-space:nowrap;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+    .wordmark-img{
+      display:block;
+      height:40px;
+      width:auto;
     }
     .menu-toggle{
       display:none;

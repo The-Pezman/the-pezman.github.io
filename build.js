@@ -602,9 +602,12 @@ class Builder {
           `<a class="nav-link${section.id === activeId ? " is-active" : ""}" href="${urlFor(section.id)}">${e(section.title || "")}</a>`
       )
       .join("");
+    const nameParts = String(this.fm.name || "[Your Name]").trim().split(/\s+/);
+    const firstName = e(nameParts[0] || "");
+    const lastName = e(nameParts[nameParts.length - 1] || "");
     return `<header class="site-header">
   <div class="header-inner">
-    <a class="wordmark" href="/">${e(this.fm.name || "[Your Name]")}</a>
+    <a class="wordmark" href="/">${firstName}<img src="${e(assetUrl("assets/images/pez.png"))}" alt="" class="wordmark-img" height="40">${lastName}</a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
     <nav class="nav" id="primary-nav" aria-label="Primary">${nav}</nav>
   </div>
