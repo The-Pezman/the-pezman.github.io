@@ -90,7 +90,7 @@ id: "0000-0002-9667-9251"
 max: 12
 :::
 
-### Non-academic writing
+<div class="section-heading"><div><h2>Non-Academic Writing</h2></div></div>
 
 ::: writing
 - title: "Imagining the Digital Future"

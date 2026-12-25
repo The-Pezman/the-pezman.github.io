@@ -414,7 +414,7 @@ async function renderOrcid(fm, data) {
     allItems.push({
       title: work.title,
       year: work.year,
-      html: renderEntryItem({ title: work.title, year: work.year, meta, url: work.url, linkLabel: "View publication" }),
+      html: renderEntryItem({ title: work.title, year: work.year, meta, url: work.url }),
     });
   });
   reviews.forEach((review) => {
@@ -423,7 +423,7 @@ async function renderOrcid(fm, data) {
     allItems.push({
       title: review.title,
       year: review.year,
-      html: renderEntryItem({ title: review.title, year: review.year, meta, url: review.url, linkLabel: "View journal" }),
+      html: renderEntryItem({ title: review.title, year: review.year, meta, url: review.url }),
     });
   });
   allItems.sort((a, b) => String(b.year || "").localeCompare(String(a.year || "")) || a.title.localeCompare(b.title));
@@ -441,14 +441,13 @@ async function renderOrcid(fm, data) {
   );
 }
 
-function renderEntryItem({ title, year, meta, description, url, linkLabel }) {
-  const titleHtml = e(title || "");
+function renderEntryItem({ title, year, meta, description, url }) {
+  const titleHtml = url
+    ? `<a class="entry-title-link" href="${e(url)}">${e(title || "")}</a>`
+    : e(title || "");
   const yearHtml = e(year || "");
   const metaHtml = meta ? `<p class="entry-meta">${e(meta)}</p>` : "";
   const descriptionHtml = description ? `<div class="entry-desc">${description}</div>` : "";
-  const link = url
-    ? `<a class="text-link entry-link" href="${e(url)}">${e(linkLabel || "Read more")} <span>→</span></a>`
-    : "";
   return `<li class="entry-item">
   <div class="entry-head">
     <h3>${titleHtml}</h3>
@@ -456,7 +455,6 @@ function renderEntryItem({ title, year, meta, description, url, linkLabel }) {
   </div>
   ${metaHtml}
   ${descriptionHtml}
-  ${link}
 </li>`;
 }
 
@@ -472,7 +470,6 @@ function renderWriting(data) {
       meta: "",
       description,
       url: entry.url || "",
-      linkLabel: "Read more",
     });
   });
   return `<ol class="entry-list">${items.join("")}</ol>`;
@@ -493,7 +490,6 @@ function renderReview(data) {
       meta,
       description,
       url: entry.url || "",
-      linkLabel: "View review",
     });
   });
   return `<ol class="entry-list">${items.join("")}</ol>`;

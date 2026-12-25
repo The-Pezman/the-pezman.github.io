@@ -242,7 +242,7 @@
     }
     .section-heading h2{
       margin:0;
-      font-size:clamp(2.5rem,5vw,4.5rem);
+      font-size:clamp(1.75rem,3vw,2.6rem);
       line-height:1;
       letter-spacing:-.035em;
       font-weight:500;
@@ -558,6 +558,13 @@
       overflow-wrap:anywhere;
       hyphens:auto;
     }
+    .entry-head h3 a{
+      color:var(--ink);
+      text-decoration:none;
+    }
+    .entry-head h3 a:hover{
+      text-decoration:underline;
+    }
     .entry-date,
     .audio-duration{
       font-family:var(--mono);
@@ -584,14 +591,14 @@
     .entry-desc{
       max-width:70ch;
       margin:0 0 8px;
+      font-size:clamp(0.95rem,1.6vw,1.15rem);
+      line-height:1.5;
       color:var(--muted);
+      text-align:center;
     }
     .entry-empty{
       padding:24px 0;
       color:var(--muted);
-    }
-    .entry-link{
-      white-space:nowrap;
     }
     .featured-talk{
       display:grid;
