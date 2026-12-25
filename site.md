@@ -491,14 +491,27 @@ css: |
       font-size:.95rem;
       color:var(--muted);
     }
+    .page-hero-bg{
+      position:absolute;
+      right:-40px;
+      top:50%;
+      transform:translateY(-50%);
+      width:320px;
+      height:320px;
+      opacity:.06;
+      filter:grayscale(1) brightness(.4);
+      pointer-events:none;
+      z-index:0;
+    }
+    .page-hero-bg svg{width:100%;height:100%}
     .page-hero{
-      width:min(100% - 40px,var(--wrap));
-      margin-inline:auto;
-      padding:clamp(56px,8vw,104px) 0 32px;
-      display:grid;
-      grid-template-columns:160px minmax(0,1fr);
-      gap:32px;
-      align-items:center;
+      position:relative;
+      overflow:hidden;
+      z-index:1;
+    }
+    .page-hero > *:not(.page-hero-bg){
+      position:relative;
+      z-index:1;
     }
     .page-hero-icon{
       width:140px;
