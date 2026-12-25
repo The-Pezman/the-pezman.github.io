@@ -434,8 +434,7 @@ async function renderOrcid(fm, data) {
     '<section class="orcid-block">' +
     '<div class="section-heading">' +
     "<div><h2>Academic writing</h2></div>" +
-    `<p class="orcid-status orcid-status-inline">${e(statusBits.join(" · "))}</p>` +
-    `<p class="orcid-link"><a href="https://orcid.org/${e(orcidId)}" target="_blank" rel="noopener noreferrer">View full ORCID record <span>→</span></a></p>` +
+    `<div class="orcid-meta"><p class="orcid-status orcid-status-inline">${e(statusBits.join(" · "))}</p><p class="orcid-link"><a href="https://orcid.org/${e(orcidId)}" target="_blank" rel="noopener noreferrer">View full ORCID record <span>→</span></a></p></div>` +
     "</div>" +
     `<ol class="entry-list">${itemsHtml}${emptyMsg}</ol>` +
     "</section>"
