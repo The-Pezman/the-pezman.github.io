@@ -193,23 +193,56 @@ async function fetchOrcidPeerReviews(orcidId, token) {
     "User-Agent": "the-pezman-site/1.0 (+https://the-pezman.github.io/)",
   };
   if (token) headers.Authorization = `Bearer ${token}`;
-  const response = await fetch(
-    `https://pub.orcid.org/v3.0/${encodeURIComponent(orcidId)}/peer-review`,
-    { headers }
-  );
-  if (!response.ok) throw new Error(`ORCID peer-review HTTP ${response.status}`);
-  const payload = await response.json();
-  const reviews = [];
-  for (const group of payload.group || []) {
-    for (const summary of group["peer-review-summary"] || []) {
-      const review = summarizeOrcidPeerReview(summary);
-      if (review.title) reviews.push(review);
+
+  async function extractReviews(payload) {
+    const reviews = [];
+    for (const group of payload.group || []) {
+      const summaries =
+        group["peer-review-summary"] ||
+        (group["peer-review-group"] && group["peer-review-group"]["peer-review-summary"]) ||
+        [];
+      for (const summary of summaries) {
+        const review = summarizeOrcidPeerReview(summary);
+        if (review.title) reviews.push(review);
+      }
     }
+    return reviews;
   }
-  reviews.sort((a, b) =>
-    String(b.year || "").localeCompare(String(a.year || "")) || a.title.localeCompare(b.title)
-  );
-  return reviews;
+
+  try {
+    const response = await fetch(
+      `https://pub.orcid.org/v3.0/${encodeURIComponent(orcidId)}/peer-review`,
+      { headers }
+    );
+    if (response.ok) {
+      const payload = await response.json();
+      const reviews = await extractReviews(payload);
+      reviews.sort((a, b) =>
+        String(b.year || "").localeCompare(String(a.year || "")) || a.title.localeCompare(b.title)
+      );
+      if (reviews.length > 0) return reviews;
+    }
+  } catch (_err) {
+    // Fall through to full record endpoint
+  }
+
+  try {
+    const response = await fetch(
+      `https://pub.orcid.org/v3.0/${encodeURIComponent(orcidId)}`,
+      { headers }
+    );
+    if (!response.ok) throw new Error(`ORCID record HTTP ${response.status}`);
+    const payload = await response.json();
+    const acts = payload["activities-summary"] || {};
+    const pr = acts["peer-reviews"] || {};
+    const reviews = await extractReviews(pr);
+    reviews.sort((a, b) =>
+      String(b.year || "").localeCompare(String(a.year || "")) || a.title.localeCompare(b.title)
+    );
+    return reviews;
+  } catch (_err) {
+    return [];
+  }
 }
 
 async function fetchOrcid(fm, data) {
