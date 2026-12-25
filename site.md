@@ -93,14 +93,14 @@ max: 12
 ### Non-academic writing
 
 ::: writing
-- title: "[Writing title placeholder]"
-  url: "https://example.com/"
+- title: "Imagining the Digital Future"
+  url: "https://imaginingthedigitalfuture.org/reports-and-publications/human-resilience-in-the-age-of-ai/additional-observations"
   year: 2026
-  description: "Replace this with the title, year, and a one- or two-sentence description of the piece. Add as many entries as needed; the list is sorted newest first."
-- title: "[Writing title placeholder]"
+  description: "I was asked to answer the following question: 'AI systems are likely to begin to play a much more significant role in shaping our decisions, work and daily lives. How might individuals and societies embrace, resist and/or struggle with such transformative change? As opportunities and challenges arise due to the positive, neutral and negative ripple effects of digital change, what cognitive, emotional, social and ethical capacities must we cultivate to ensure effective resilience? What practices and resources will enable resilience? What actions must we take right now to reinforce human and systems resilience? What new vulnerabilities might arise and what new coping strategies are important to teach and nurture?'"
+- title: "Imagining the Digital Future"
   url: "https://example.com/"
   year: 2025
-  description: "Another non-academic writing example."
+  description: "I was asked to answer the following question: 'Imagine digitally connected people’s daily lives in the social, political, and economic landscape of 2035. Will humans’ deepening partnership with and dependence upon AI and related technologies have changed being human for better or worse? Over the next decade, what is likely to be the impact of AI advances on the experience of being human? How might the expanding interactions between humans and AI affect what many people view today as ‘core human traits and behaviors?''"
 :::
 
 <!-- id: tutoring -->
