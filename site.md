@@ -125,8 +125,8 @@ max: 12
 Building on my experience as a stage actor in high school and college, I have recorded voice acting demos that demonstrate my suitability for a 
 
 ::: audio
-- title: "[Demo title placeholder]"
-  src: "assets/audio/placeholder.wav"
+- title: "Instructional/Educational"
+  src: "assets/audio/instructional.mp3"
   role: "[Role / project]"
   credits: "[Voice actor / engineer placeholder]"
   transcript: |
@@ -182,7 +182,7 @@ Intro prose placeholder. Replace this with a short introduction to your visual w
 <!-- id: modeling -->
 ## Modeling
 
-I have recently started to explore modeling, and have 
+I have recently started to explore modeling, and am open to different collaborations and opportunities to build my presence in this space.
 
 ::: gallery
 - src: "assets/images/modeling/jeremy1-thumb.jpg"
