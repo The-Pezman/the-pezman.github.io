@@ -522,13 +522,15 @@
       font-family:var(--sans);
       font-size:.9rem;
     }
-    .entry-list{
+    .entry-list,
+    .audio-list{
       list-style:none;
       margin:0;
       padding:0;
       border-top:1px solid var(--line);
     }
-    .entry-item{
+    .entry-item,
+    .audio-item{
       padding:24px 0;
       border-bottom:1px solid var(--line);
     }
@@ -539,30 +541,39 @@
       margin-bottom:8px;
       min-width:0;
     }
-    .entry-head h3{
-      flex:1;
-      min-width:0;
+    .entry-head h3,
+    .audio-head h3{
       margin:0;
       font-size:clamp(1.2rem,2vw,1.6rem);
       line-height:1.15;
       font-weight:500;
+    }
+    .entry-head h3{
+      flex:1;
+      min-width:0;
       text-align:left;
       overflow-wrap:anywhere;
       hyphens:auto;
     }
-    .entry-date{
-      margin-left:auto;
+    .entry-date,
+    .audio-duration{
       font-family:var(--mono);
       font-size:24px;
       color:var(--muted);
       white-space:nowrap;
+    }
+    .entry-date{
+      margin-left:auto;
       flex-shrink:0;
     }
-    .entry-meta{
-      margin:0 0 8px;
+    .entry-meta,
+    .audio-meta{
       color:var(--muted);
       font-size:clamp(1.2rem,2vw,1.6rem);
       text-align:center;
+    }
+    .entry-meta{
+      margin:0 0 8px;
       max-width:100%;
       overflow-wrap:anywhere;
       hyphens:auto;
@@ -606,16 +617,6 @@
       color:var(--ink);
     }
     .featured-visual svg{width:96px;height:96px}
-    .audio-list{
-      list-style:none;
-      margin:0;
-      padding:0;
-      border-top:1px solid var(--line);
-    }
-    .audio-item{
-      padding:24px 0;
-      border-bottom:1px solid var(--line);
-    }
     .audio-head{
       display:grid;
       grid-template-columns:1fr minmax(0,1fr) 1fr;
@@ -624,17 +625,9 @@
       margin-bottom:12px;
     }
     .audio-head h3{
-      margin:0;
-      font-size:clamp(1.2rem,2vw,1.6rem);
-      line-height:1.15;
-      font-weight:500;
       justify-self:start;
     }
     .audio-duration{
-      font-family:var(--mono);
-      font-size:24px;
-      color:var(--muted);
-      white-space:nowrap;
       justify-self:end;
     }
     .audio-head audio{
@@ -676,9 +669,6 @@
     }
     .audio-meta{
       margin:8px 0 0;
-      color:var(--muted);
-      font-size:clamp(1.2rem,2vw,1.6rem);
-      text-align:center;
     }
     .audio-item details{
       margin-top:12px;

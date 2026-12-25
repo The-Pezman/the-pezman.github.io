@@ -8,6 +8,7 @@ onair_url: "https://onair.cc/jeremy-pesner"
 onair_favicon: "assets/images/onair-favicon.png"
 orcid_favicon: "assets/images/orcid-favicon.png"
 form_endpoint: ""
+orcid: "0000-0002-9667-9251"
 tagline: "I research and develop clear plans for technology policy and governance needs"
 intro: "Jeremy Pesner is a policy analyst, researcher and public speaker with a focus on policy issues of artificial intelligence, information technology, telecommunications, innovation and futurism. He is passionate about this work because it allows him to apply an equity lens to the single most revolutionary force of the past two decades, which enables everyone to enjoy the benefits and abilities that these new technology bring. Jeremy is committed to help set the rules and regulations for the major technology decisions we all will face."
 location: "Washington, DC"
@@ -118,7 +119,7 @@ max: 12
   years: 10
 :::
 
-<p class="pricing-note">Prices range from $60-80 per hour, depending on number of hours requested.</p>
+<p class="pricing-note">Prices range from $60-80 per hour, depending on number of hours requested</p>
 
 ### Testimonials
 
