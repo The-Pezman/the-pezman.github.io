@@ -817,10 +817,11 @@
       margin-inline:auto;
       display:flex;
       flex-wrap:wrap;
-      gap:16px 32px;
+      gap:12px 32px;
       align-items:flex-start;
-      justify-content:flex-start;
-      padding:0 20px 48px;
+      justify-content:space-between;
+      padding:16px 20px 48px;
+      border-top:1px solid var(--line);
     }
     .footer-brand{
       font-family:var(--sans);
@@ -851,7 +852,7 @@
     .footer-note a{color:var(--ink);text-decoration:none}
     .footer-note a:hover{color:var(--accent)}
     .footer-contact{
-      margin-top:24px;
+      margin-top:0;
       text-align:center;
       width:100%;
     }
