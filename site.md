@@ -1069,7 +1069,7 @@ Intro prose placeholder. Replace this with a short introduction to your visual w
 <!-- id: modeling -->
 ## Modeling
 
-Intro prose placeholder. Replace this with a short introduction to your modeling work, the kinds of projects you want to be considered for, and how to view the full portfolio.
+I have recently started to explore modeling, and have 
 
 ::: gallery
 - src: "assets/images/modeling/jeremy1-thumb.jpg"
