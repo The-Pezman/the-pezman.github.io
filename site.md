@@ -98,9 +98,29 @@ max: 12
   year: 2026
   description: "I was asked to answer the following question: 'AI systems are likely to begin to play a much more significant role in shaping our decisions, work and daily lives. How might individuals and societies embrace, resist and/or struggle with such transformative change? As opportunities and challenges arise due to the positive, neutral and negative ripple effects of digital change, what cognitive, emotional, social and ethical capacities must we cultivate to ensure effective resilience? What practices and resources will enable resilience? What actions must we take right now to reinforce human and systems resilience? What new vulnerabilities might arise and what new coping strategies are important to teach and nurture?'"
 - title: "Imagining the Digital Future"
-  url: "https://example.com/"
+  url: "https://imaginingthedigitalfuture.org/reports-and-publications/being-human-in-2035/being-human-in-2035-new-ways-of-doing-thinking-and-being"
   year: 2025
   description: "I was asked to answer the following question: 'Imagine digitally connected people’s daily lives in the social, political, and economic landscape of 2035. Will humans’ deepening partnership with and dependence upon AI and related technologies have changed being human for better or worse? Over the next decade, what is likely to be the impact of AI advances on the experience of being human? How might the expanding interactions between humans and AI affect what many people view today as ‘core human traits and behaviors?''"
+- title: "The best and most beneficial changes in digital life that are likely by 2035 - Pew Research Center"
+  url: "https://www.pewresearch.org/internet/2023/06/21/themes-the-best-and-most-beneficial-changes-in-digital-life-that-are-likely-by-2035"
+  year: 2023
+  description: "I was asked to envision the most optimisitic and best technology-driven innovations and changes we could predict for 2035."
+- title: "The most harmful or menacing changes in digital life that are likely by 2035 - Pew Research Center"
+  url: "https://www.pewresearch.org/internet/2023/06/21/themes-the-most-harmful-or-menacing-changes-in-digital-life-that-are-likely-by-2035"
+  year: 2023
+  description: "I was asked to envision the most pessimistic and worst technology-driven innovations and changes we could predict for 2035."
+- title: "Artificial Intelligence Policy and the European Union - Bipartisan Policy Center"
+  url: "https://bipartisanpolicy.org/wp-content/uploads/2022/08/AI-Policy-and-EU-Final-Paper.pdf"
+  year: 2022
+  description: "A report I wrote contrasting how the US and EU approach the governance and regulation of AI.."
+- title: "Selected Readings on AI for Development - The GovLab"
+  url: "https://thelivinglib.org/selected-readings-on-ai-for-development"
+  year: 2020
+  description: "A brief research project I undertook to understand the state of knowledge about AI's role in international development."
+- title: "Stealth Mode Nation: The 450 Israeli Startups You Haven’t Heard About - Haaretz"
+  url: "https://www.haaretz.com/israel-news/business/2018-07-02/ty-article/the-450-israeli-startups-you-havent-heard-about/0000017f-db5f-d856-a37f-ffdfa83f0000"
+  year: 2020
+  description: "An article I published summarizing the research I undertook as part of Start-Up Nation Central"
 :::
 
 <!-- id: tutoring -->
