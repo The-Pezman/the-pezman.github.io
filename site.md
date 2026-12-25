@@ -70,7 +70,7 @@ css: |
       --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
       --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
       --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-      --wrap:1180px;
+      --wrap:min(1500px,92vw);
     }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
