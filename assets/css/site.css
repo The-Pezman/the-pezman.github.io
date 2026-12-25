@@ -654,7 +654,7 @@
     .audio-head audio{
       justify-self:center;
       width:100%;
-      max-width:560px;
+      max-width:840px;
     }
     .video-list{
       list-style:none;
