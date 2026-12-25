@@ -367,38 +367,51 @@ async function renderOrcid(fm, data) {
   else if (cached) statusBits.push("Cached data");
   else statusBits.push("No cached data yet");
   if (cached && error) statusBits.push("Live fetch unavailable");
-  const workItems = works.slice(0, maxItems).map((work) => {
+
+  const allItems = [];
+  works.forEach((work) => {
     const meta = [work.type, work.venue].filter(Boolean).map(e).join(" · ");
     const link = work.url
       ? `<a class="text-link" href="${e(work.url)}">View publication <span>→</span></a>`
       : "";
-    return `<li class="orcid-item">
-  <div class="orcid-meta"><span>${meta}</span><span>${e(work.year)}</span></div>
+    allItems.push({
+      title: work.title,
+      year: work.year,
+      meta,
+      link,
+      html: `<li class="orcid-item">
+  <div class="orcid-meta">${e(meta)}<span>${e(work.year)}</span></div>
   <div><h3>${e(work.title)}</h3>${link}</div>
-</li>`;
+</li>`,
+    });
   });
-  const reviewItems = reviews.map((review) => {
+  reviews.forEach((review) => {
     const meta = [review.venue, review.role].filter(Boolean).map(e).join(" · ");
     const link = review.url
       ? `<a class="text-link" href="${e(review.url)}">View review <span>→</span></a>`
       : "";
-    return `<li class="orcid-item">
-  <div class="orcid-meta"><span>${e(review.reviewType || "Peer review")}</span><span>${e(review.year)}</span></div>
-  <div><h3>${e(review.title)}</h3>${meta ? `<p class="timeline-meta">${e(meta)}</p>` : ""}${link}</div>
-</li>`;
+    allItems.push({
+      title: review.title,
+      year: review.year,
+      meta,
+      link,
+      html: `<li class="orcid-item">
+  <div class="orcid-meta">${e(meta)}<span>${e(review.year)}</span></div>
+  <div><h3>${e(review.title)}</h3>${link}</div>
+</li>`,
+    });
   });
-  const workItemsHtml = workItems.length ? workItems.join("") : '<li class="orcid-empty">No public works are available on this ORCID record yet.</li>';
-  const reviewItemsHtml = reviewItems.length ? reviewItems.join("") : '<li class="orcid-empty">No public peer reviews are available on this ORCID record yet.</li>';
+  allItems.sort((a, b) => String(b.year || "").localeCompare(String(a.year || "")) || a.title.localeCompare(b.title));
+  const itemsHtml = allItems.slice(0, maxItems).map((item) => item.html).join("");
+  const totalShown = allItems.slice(0, maxItems).length;
+  const emptyMsg = totalShown === 0 ? '<li class="orcid-empty">No public academic works or peer reviews are available on this ORCID record yet.</li>' : "";
   return (
     '<section class="orcid-block">' +
     '<div class="section-heading">' +
     "<div><h2>Academic writing</h2></div>" +
     `<p class="orcid-status orcid-status-inline">${e(statusBits.join(" · "))} · <a href="https://orcid.org/${e(orcidId)}" target="_blank" rel="noopener noreferrer">View full ORCID record <span>→</span></a></p>` +
     "</div>" +
-    `<ol class="orcid-list">${workItemsHtml}</ol>` +
-    (reviews.length
-      ? `<div class="section-heading"><div><h2>Journal reviews</h2></div><p class="orcid-status orcid-status-inline">${reviews.length} shown.</p></div><ol class="orcid-list">${reviewItemsHtml}</ol>`
-      : "") +
+    `<ol class="orcid-list">${itemsHtml}${emptyMsg}</ol>` +
     "</section>"
   );
 }
