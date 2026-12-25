@@ -367,6 +367,31 @@ function renderFeatured(data) {
   );
 }
 
+function humanizeType(type) {
+  const labels = {
+    "journal-article": "Journal Article",
+    "conference-paper": "Conference Paper",
+    "book": "Book",
+    "book-chapter": "Book Chapter",
+    "chapter": "Book Chapter",
+    "dissertation": "Dissertation",
+    "thesis": "Thesis",
+    "artwork": "Artwork",
+    "preprint": "Preprint",
+    "other": "Other",
+    "review": "Peer Review",
+  };
+  const key = String(type || "").toLowerCase();
+  if (labels[key]) return labels[key];
+  return String(type || "")
+    .replace(/[-_]+/g, " ")
+    .replace(/\b\w/g, (char) => char.toUpperCase());
+}
+
+function titleCase(value) {
+  return String(value || "").replace(/\b\w/g, (char) => char.toUpperCase());
+}
+
 async function renderOrcid(fm, data) {
   const content = Array.isArray(data) && data.length ? data[0] : data || {};
   const orcidId = String(content.id || fm.orcid || "");
@@ -385,7 +410,7 @@ async function renderOrcid(fm, data) {
 
   const allItems = [];
   works.forEach((work) => {
-    const meta = [work.type, work.venue].filter(Boolean).join(" · ");
+    const meta = [humanizeType(work.type), work.venue].filter(Boolean).join(" · ");
     allItems.push({
       title: work.title,
       year: work.year,
@@ -393,7 +418,8 @@ async function renderOrcid(fm, data) {
     });
   });
   reviews.forEach((review) => {
-    const meta = [review.venue, review.role].filter(Boolean).join(" · ");
+    const venue = review.venue && /^\d{4}-\d{3}[-\dX]$/.test(review.venue) ? `ISSN ${review.venue}` : review.venue;
+    const meta = [humanizeType(review.type), venue, titleCase(review.role)].filter(Boolean).join(" · ");
     allItems.push({
       title: review.title,
       year: review.year,
