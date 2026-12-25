@@ -728,10 +728,10 @@ class Builder {
       : "";
     const contactHtml = await this.renderContact();
     return `<footer class="site-footer">
+  <div class="footer-contact">${contactHtml}</div>
   <div class="footer-brand">© ${new Date().getFullYear()} ${name}</div>
   <p class="footer-note">Made with <a href="https://kilo.ai" target="_blank" rel="noopener noreferrer">Kilocode</a></p>
   <div class="footer-links">${linkedinLink}${orcidLink}${onairLink}</div>
-  <div class="footer-contact">${contactHtml}</div>
 </footer>`;
   }
 

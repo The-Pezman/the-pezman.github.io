@@ -818,8 +818,8 @@
       display:flex;
       flex-wrap:wrap;
       gap:16px 32px;
-      align-items:center;
-      justify-content:space-between;
+      align-items:flex-start;
+      justify-content:flex-start;
       padding:0 20px 48px;
     }
     .footer-brand{
@@ -855,11 +855,11 @@
       text-align:center;
       width:100%;
     }
-    .footer-contact .contact-inner{display:flex;flex-direction:column;gap:16px;align-items:center}
-    .footer-contact .contact-copy{text-align:center}
+    .footer-contact .contact-inner{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start;justify-content:center}
+    .footer-contact .contact-copy{flex:0 0 260px;text-align:left}
     .footer-contact .contact-copy h2{font-size:clamp(1.5rem,3vw,2rem);margin:0 0 8px}
     .footer-contact .contact-copy p{font-size:clamp(1rem,2vw,1.2rem);margin:0;color:var(--muted)}
-    .footer-contact .contact-form-wrap{width:100%;max-width:560px}
+    .footer-contact .contact-form-wrap{flex:1;width:100%;max-width:560px}
     .footer-contact .contact-form{display:flex;flex-direction:column;gap:12px}
     .footer-contact .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
     .footer-contact input,.footer-contact textarea{width:100%;padding:8px 12px;border:1px solid var(--line);background:var(--paper);font-family:inherit;font-size:1rem}
