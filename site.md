@@ -101,13 +101,9 @@ max: 12
 <!-- id: public-speaking -->
 ## Public Speaking
 
-::: featured
-title: "[Featured talk placeholder]"
-event: "[Event or organization]"
-date: "2026"
-url: "https://example.com/"
-description: |
-  Replace this with a short description of the featured talk. Include the audience, the central question, and why it matters.
+::: videos
+- title: "[Talk title placeholder]"
+  url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
 :::
 
 ### Talk timeline

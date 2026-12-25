@@ -495,6 +495,22 @@ function renderAudio(data) {
   return `<ol class="audio-list">${items.join("")}</ol>`;
 }
 
+function renderVideos(data) {
+  if (!Array.isArray(data)) return '<p class="component-error">Video list expects a list.</p>';
+  const items = data
+    .filter((entry) => entry && typeof entry === "object")
+    .map((entry) => {
+      const title = e(entry.title || "");
+      const url = String(entry.url || "").trim();
+      const id = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/)?.[1] || "";
+      const embed = id
+        ? `<div class="video-embed"><iframe src="https://www.youtube.com/embed/${id}" title="${title}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`
+        : `<p class="component-error">Invalid YouTube URL.</p>`;
+      return `<li class="video-item">${title ? `<h3>${title}</h3>` : ""}${embed}</li>`;
+    });
+  return `<ol class="video-list">${items.join("")}</ol>`;
+}
+
 function renderGallery(data) {
   if (!Array.isArray(data)) return '<p class="component-error">Gallery expects a list.</p>';
   const items = data
@@ -556,6 +572,7 @@ class Builder {
     if (name === "review") return renderReview(data);
     if (name === "audio") return renderAudio(data);
     if (name === "gallery") return renderGallery(data);
+    if (name === "videos") return renderVideos(data);
     if (name === "techniques") return renderTechniques(data);
     return `<p class="component-error">Unsupported component: ${e(name)}</p>`;
   }
@@ -732,9 +749,14 @@ ${this.renderFooter()}
     const metadata = this.fm.sections.find((item) => item.id === sectionId) || {};
     const title = metadata.title || section.title || sectionId;
     const description = metadata.description || "";
-    const hero = `<header class="page-hero">
-  <div class="page-hero-bg" aria-hidden="true">${iconSvg(metadata.icon || "research")}</div>
+    const isSpeaking = sectionId === "public-speaking";
+    const icon = iconSvg(metadata.icon || "research");
+    const iconHtml = isSpeaking ? "" : `<div class="page-hero-icon-side" aria-hidden="true">${icon}</div>`;
+    const hero = `<header class="page-hero${isSpeaking ? " no-icon" : ""}">
+  ${isSpeaking ? "" : `<div class="page-hero-bg" aria-hidden="true">${icon}</div>`}
+  ${iconHtml}
   <div><h1>${e(title)}</h1><p>${e(description)}</p></div>
+  ${iconHtml}
 </header>`;
     const content = `<div class="page-content">${contentHtml || '<p class="placeholder">No content yet.</p>'}</div>`;
     return this.renderPage({
