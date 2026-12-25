@@ -733,11 +733,53 @@
       text-transform:uppercase;
       color:var(--muted);
     }
-    .technique-list{
+    .subject-list{
       list-style:none;
       margin:0;
       padding:0;
       border-top:1px solid var(--line);
+    }
+    .subject-item{
+      display:flex;
+      justify-content:space-between;
+      align-items:baseline;
+      gap:24px;
+      padding:16px 0;
+      border-bottom:1px solid var(--line);
+    }
+    .subject-name{
+      font-size:clamp(1.2rem,2vw,1.6rem);
+      font-weight:500;
+    }
+    .subject-years{
+      font-family:var(--sans);
+      font-size:20px;
+      letter-spacing:.1em;
+      text-transform:uppercase;
+      color:var(--muted);
+      white-space:nowrap;
+    }
+    .testimonial-list{
+      display:grid;
+      gap:32px;
+    }
+    .testimonial{
+      margin:0;
+      padding:24px 28px;
+      border-left:3px solid var(--accent);
+      background:var(--paper-2);
+    }
+    .testimonial p{
+      margin:0 0 12px;
+      font-size:1.05rem;
+      line-height:1.6;
+    }
+    .testimonial footer{
+      font-family:var(--sans);
+      font-size:20px;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      color:var(--muted);
     }
     .technique-item{
       display:grid;

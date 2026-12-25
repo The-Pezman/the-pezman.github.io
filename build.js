@@ -41,6 +41,7 @@ function iconSvg(name) {
     spirit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-2 2-3 5-3 8 0 2.5 1.5 4 3 5 1.5-1 3-2.5 3-5 0-3-1-6-3-8z"/><path d="M12 16c-3 1-5 3-5 6 0 0 2-1 5-1s5 1 5 1c0-3-2-5-5-6z"/><path d="M6 16c-2 0-4 2-4 4s1 3 2 4"/><path d="M18 16c2 0 4 2 4 4s-1 3-2 4"/></svg>',
     music: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>',
     model: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
+    tutoring: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',
   };
   return icons[name] || icons.research;
 }
@@ -537,6 +538,38 @@ function renderGallery(data) {
   return `<div class="gallery-grid">${items.join("")}</div>`;
 }
 
+function renderSubjects(data) {
+  if (!Array.isArray(data)) return '<p class="component-error">Subjects expects a list.</p>';
+  const items = data
+    .filter((entry) => entry && typeof entry === "object")
+    .map((entry) => {
+      const subject = e(entry.subject || entry.name || "");
+      const years = entry.years;
+      const yearsLabel = years != null && years !== "" ? `${e(years)} ${Number(years) === 1 ? "year" : "years"}` : "";
+      return `<li class="subject-item">
+  <span class="subject-name">${subject}</span>
+  ${yearsLabel ? `<span class="subject-years">${yearsLabel}</span>` : ""}
+</li>`;
+    });
+  return `<ul class="subject-list">${items.join("")}</ul>`;
+}
+
+function renderTestimonials(data) {
+  if (!Array.isArray(data)) return '<p class="component-error">Testimonials expects a list.</p>';
+  const items = data
+    .filter((entry) => entry && typeof entry === "object")
+    .map((entry) => {
+      const quote = e(entry.quote || "");
+      const author = e(entry.author || "");
+      const role = e(entry.role || "");
+      return `<blockquote class="testimonial">
+  <p>${quote}</p>
+  ${author ? `<footer>— ${author}${role ? `, ${role}` : ""}</footer>` : ""}
+</blockquote>`;
+    });
+  return `<div class="testimonial-list">${items.join("")}</div>`;
+}
+
 function renderTechniques(data) {
   if (!Array.isArray(data)) return '<p class="component-error">Technique list expects a list.</p>';
   const items = data
@@ -581,6 +614,8 @@ class Builder {
     if (name === "gallery") return renderGallery(data);
     if (name === "videos") return renderVideos(data);
     if (name === "techniques") return renderTechniques(data);
+    if (name === "subjects") return renderSubjects(data);
+    if (name === "testimonials") return renderTestimonials(data);
     return `<p class="component-error">Unsupported component: ${e(name)}</p>`;
   }
 

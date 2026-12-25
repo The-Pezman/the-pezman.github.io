@@ -27,34 +27,40 @@ sections:
     order: 1
     visible: true
     description: "Academic work from ORCID, plus non-academic writing."
+  - id: tutoring
+    title: Tutoring
+    icon: tutoring
+    order: 2
+    visible: true
+    description: "Subjects, experience, and testimonials."
   - id: public-speaking
     title: Public Speaking
     icon: speaking
-    order: 2
+    order: 3
     visible: true
     description: "Featured talks and a chronological record."
   - id: voice-acting
     title: Voice Acting
     icon: voice
-    order: 3
+    order: 4
     visible: true
     description: "Audio demos, roles, credits, and transcripts."
   - id: spirituality
     title: Spirituality
     icon: spirit
-    order: 4
+    order: 5
     visible: true
     description: "Techniques and practices I am familiar with or trained in."
   - id: art-music
     title: "Art & Music"
     icon: music
-    order: 5
+    order: 6
     visible: true
     description: "Visual work, recordings, and the spaces between them."
   - id: modeling
     title: Modeling
     icon: model
-    order: 6
+    order: 7
     visible: true
     description: "Portfolios, campaigns, and images from the studio."
 ---
@@ -96,6 +102,24 @@ max: 12
   url: "https://example.com/"
   year: 2025
   description: "Another non-academic writing example."
+:::
+
+<!-- id: tutoring -->
+## Tutoring
+
+::: subjects
+- subject: "[Subject placeholder]"
+  years: 3
+- subject: "[Subject placeholder]"
+  years: 5
+:::
+
+### Testimonials
+
+::: testimonials
+- quote: "[Testimonial placeholder]"
+  author: "[Name]"
+  role: "[Role, organization]"
 :::
 
 <!-- id: public-speaking -->
