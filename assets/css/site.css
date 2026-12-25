@@ -568,7 +568,8 @@
       text-decoration:underline;
     }
     .entry-date,
-    .audio-duration{
+    .audio-duration,
+    .subject-years{
       font-family:var(--mono);
       font-size:24px;
       color:var(--muted);
@@ -747,12 +748,7 @@
       font-weight:500;
     }
     .subject-years{
-      font-family:var(--sans);
-      font-size:20px;
-      letter-spacing:.1em;
-      text-transform:uppercase;
-      color:var(--muted);
-      white-space:nowrap;
+      flex-shrink:0;
     }
     .pricing-note{
       max-width:70ch;
