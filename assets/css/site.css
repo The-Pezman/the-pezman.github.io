@@ -226,13 +226,15 @@
     .section + .section{border-top:1px solid var(--line)}
     .section-heading{
       display:flex;
-      justify-content:space-between;
-      align-items:baseline;
-      gap:24px;
+      flex-direction:column;
+      align-items:center;
+      gap:8px;
       margin-bottom:clamp(24px,4vw,44px);
+      text-align:center;
     }
     .section-heading > div{
-      flex:1;
+      flex:none;
+      width:100%;
       text-align:center;
     }
     .section-heading h2{
@@ -241,12 +243,17 @@
       line-height:1;
       letter-spacing:-.035em;
       font-weight:500;
+      text-align:center;
     }
     .section-heading p{
       margin:0;
-      text-align:right;
+      text-align:center;
       font-size:1rem;
       color:var(--muted);
+    }
+    .orcid-link{
+      margin:0 0 16px;
+      text-align:center;
     }
     .orcid-status-inline{
       margin:0;
@@ -523,17 +530,22 @@
       border-bottom:1px solid var(--line);
     }
     .entry-head{
+      display:flex;
+      flex-direction:column;
+      align-items:flex-start;
+      gap:4px;
       margin-bottom:8px;
       min-width:0;
     }
     .entry-head h3{
-      margin:0 0 4px;
+      margin:0;
       font-size:clamp(1.2rem,2vw,1.6rem);
       line-height:1.15;
       font-weight:500;
       text-align:left;
       overflow-wrap:anywhere;
       hyphens:auto;
+      width:100%;
     }
     .entry-date{
       display:block;
@@ -541,7 +553,7 @@
       font-size:24px;
       color:var(--muted);
       white-space:nowrap;
-      text-align:right;
+      text-align:left;
     }
     .entry-meta{
       margin:0 0 8px;
@@ -942,7 +954,7 @@
       .portrait{justify-self:center;width:min(100%,360px)}
       .page-hero{grid-template-columns:1fr;gap:20px}
       .page-hero-icon{width:100px;height:100px}
-      .section-heading{grid-template-columns:1fr;align-items:start}
+      .section-heading{align-items:center}
       .section-note{justify-self:start}
       .featured-talk{grid-template-columns:1fr}
       .contact-inner{grid-template-columns:1fr}
