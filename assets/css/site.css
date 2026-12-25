@@ -279,12 +279,12 @@
       border:2px solid var(--accent);
     }
     .timeline-item.has-video{
-      grid-template-columns:minmax(0,320px) minmax(0,1fr);
+      grid-template-columns:minmax(0,480px) minmax(0,1fr);
       gap:32px;
       align-items:start;
     }
     .timeline-item.has-video .timeline-video{
-      max-width:320px;
+      max-width:480px;
     }
     .timeline-item.has-video .timeline-year{
       display:block;

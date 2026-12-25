@@ -101,11 +101,6 @@ max: 12
 <!-- id: public-speaking -->
 ## Public Speaking
 
-::: videos
-- title: "[Talk title placeholder]"
-  url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-:::
-
 ### Talk timeline
 
 ::: timeline
