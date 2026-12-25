@@ -128,7 +128,7 @@ css: |
     }
     .wordmark{
       font-family:var(--serif);
-      font-size:1.45rem;
+      font-size:2rem;
       letter-spacing:-.02em;
       text-decoration:none;
       white-space:nowrap;
@@ -156,9 +156,9 @@ css: |
     }
     .nav::-webkit-scrollbar{display:none}
     .nav-link{
-      padding:8px 0;
+      padding:10px 0;
       font-family:var(--sans);
-      font-size:11px;
+      font-size:1rem;
       line-height:1.4;
       letter-spacing:.1em;
       text-transform:uppercase;
@@ -505,7 +505,7 @@ css: |
     .page-hero h1{
       max-width:14ch;
       margin:0 0 16px;
-      font-size:clamp(8rem,14vw,16rem);
+      font-size:clamp(2.8rem,6vw,5.2rem);
       line-height:.92;
       letter-spacing:-.04em;
       font-weight:500;
@@ -771,8 +771,8 @@ css: |
     }
     .footer-links a{color:var(--ink);text-decoration:none}
     .footer-links a:hover{color:var(--accent)}
-    .footer-links svg{width:44px;height:44px}
-    .footer-links img{width:44px;height:44px;vertical-align:middle}
+    .footer-links svg{width:40px;height:40px}
+    .footer-links img{width:40px;height:40px;vertical-align:middle}
     .footer-note{
       width:100%;
       margin:8px 0 0;
