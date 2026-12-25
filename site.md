@@ -86,6 +86,7 @@ css: |
     }
     img{max-width:100%;height:auto;display:block}
     a{color:inherit}
+    a:hover{color:var(--accent)}
     ::selection{background:var(--accent);color:var(--paper)}
     :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
     .wrap{width:min(100% - 40px,var(--wrap));margin-inline:auto}
@@ -798,7 +799,8 @@ css: |
     .footer-links a{color:var(--ink);text-decoration:none}
     .footer-links a:hover{color:var(--accent)}
     .footer-links svg{width:40px;height:40px}
-    .footer-links img{width:40px;height:40px;vertical-align:middle}
+    .footer-links img{width:40px;height:40px;vertical-align:middle;filter:brightness(0) saturate(100%)}
+    .footer-links a:hover img{filter:brightness(0) saturate(100%) sepia(1) hue-rotate(130deg) saturate(3)}
     .footer-note{
       margin:0;
       font-family:var(--sans);

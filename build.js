@@ -149,8 +149,7 @@ function summarizeOrcidPeerReview(summary) {
     const rawUrl = summary["review-url"] || "";
     const url = typeof rawUrl === "string" ? rawUrl : rawUrl?.value || "";
     const normalizedUrl = String(url || "").replace(/^http:\/\/dx\.doi\.org\//, "https://doi.org/");
-    const orcidPath = summary.path || "";
-    const fullUrl = normalizedUrl || (orcidPath ? `https://orcid.org${orcidPath}` : "https://orcid.org/0000-0002-9667-9251");
+    const fullUrl = normalizedUrl || "https://orcid.org/0000-0002-9667-9251";
     const title = orgName || journal || "Peer review";
   return {
     title: String(title || ""),
