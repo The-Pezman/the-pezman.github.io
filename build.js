@@ -493,16 +493,15 @@ function renderAudio(data) {
       const credits = e(entry.credits || "");
       const transcript = entry.transcript ? mdHtml(entry.transcript) : "";
       const details = transcript ? `<details><summary>Transcript</summary>${transcript}</details>` : "";
-      const creditsHtml = credits ? `<p class="audio-meta">${credits}</p>` : "";
-      const roleHtml = role ? `<p class="audio-role">${role}</p>` : "";
+      const metaParts = [credits, role].filter(Boolean);
+      const metaHtml = metaParts.length ? `<p class="audio-meta">${metaParts.join(", ")}</p>` : "";
       return `<li class="audio-item">
   <div class="audio-head">
     <h3>${title}</h3>
     ${duration ? `<span class="audio-duration">${duration}</span>` : ""}
     <audio controls preload="none" src="${src}"></audio>
   </div>
-  ${roleHtml}
-  ${creditsHtml}
+  ${metaHtml}
   ${details}
 </li>`;
     });

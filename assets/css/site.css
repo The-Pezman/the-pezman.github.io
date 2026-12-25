@@ -691,19 +691,13 @@
     .audio-meta{
       margin:8px 0 0;
       color:var(--muted);
-      font-size:1.1rem;
+      font-size:clamp(1.2rem,2vw,1.6rem);
       text-align:center;
     }
     .audio-item details{
       margin-top:12px;
       color:var(--body);
-      font-size:1.1rem;
-    }
-    .audio-role{
-      margin:0 0 8px;
-      font-size:1.1rem;
-      color:var(--body);
-      text-align:center;
+      font-size:clamp(1.2rem,2vw,1.6rem);
     }
     .audio-item summary{
       cursor:pointer;
