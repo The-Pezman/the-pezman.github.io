@@ -125,21 +125,17 @@ max: 12
 <!-- id: public-speaking -->
 ## Public Speaking
 
-### Talk timeline
+I have given several talks on various topics within my profession, including science policy, futurism and Net Neutrality. I was also one of the speakers for my college graduating class.
 
 ::: timeline
-- year: 2026
-  title: "[Talk title placeholder]"
+- title: "[Talk title placeholder]"
   event: "[Event or organization]"
   location: "[City, Country]"
-  url: "https://example.com/"
   video: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
   description: "Optional note about the talk."
-- year: 2025
-  title: "[Talk title placeholder]"
+- title: "[Talk title placeholder]"
   event: "[Event or organization]"
   location: "[City, Country]"
-  url: "https://example.com/"
   description: "Another talk."
 :::
 
@@ -182,6 +178,40 @@ Building on my experience as a stage actor in high school and college, I have re
   credits: "Voice Actor"
   transcript: |
     Dawn breaks across the plains of the Serengeti, bathing it in a soft light that makes the landscape seem almost ethereal. The shrill sounds of birds, insects, and other wildlife fill the air. They have all emerged for the same reason. The dry season has ended. There is life, once again. Elsewhere, the king of one of the largest lion prides in the Serengeti has also awakened. He has successfully brought his pride through one of the worst dry seasons in history. But that is not the end of his troubles, nor is it just the beginning. This is a story of survival, endurance, hardship, and family. This is the reign of a king.
+:::
+
+::: audio
+- title: "Hero Character"
+  src: "assets/audio/hero.mp3"
+  role: "Demo Reel"
+  credits: "Voice Actor"
+  transcript: |
+    You dumbass! Kick logic out and do the impossible - remember that. That's the way Team Gurren roolls. Just do it! I know you can do it, buddy! Listen Simone, don't believe in yourself - believe in me! Believe in the Kamina who believes in you!
+:::
+
+::: audio
+- title: "Villain Character"
+  src: "assets/audio/villain.mp3"
+  role: "Demo Reel"
+  credits: "Voice Actor"
+  transcript: |
+    You are alone, child. There is only darkness for you, and only death for your people. These ancients are just the beginning. I will command a great and terrible army, and we will sail to a billion worlds. We will sail until every light has been extinguished. You are strong, child, but I am beyond strength. I am the end, and I have come for you.
+:::
+
+::: audio
+- title: "Drunkard Character"
+  src: "assets/audio/drunkard.mp3"
+  role: "Demo Reel"
+  credits: "Voice Actor"
+  transcript: |
+    YeaHAAAAaaa... way better than Master Materia! Buncha backstabbing (burp) bastards... Dude yourself! (burp) I’m here to rage. Master Materia ain’t gettin’ ANY of this energy; their loss! Hey, I know this one! Gotta, gotta (hic)... GOTTA CATCH ‘EM!
+:::
+
+::: audio
+- title: "Complete Vocal Reel"
+  src: "assets/audio/complete.mp3"
+  role: "Demo Reel"
+  credits: "Voice Actor"
 :::
 
 ### Testimonials

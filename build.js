@@ -332,11 +332,11 @@ function renderTimeline(data) {
     ${entry.duration ? `<span class="audio-duration">${e(entry.duration)}</span>` : ""}
   </div>
   ${meta ? `<p class="audio-meta">${meta}</p>` : ""}
-  ${description}${link}
+  ${description}${entry.url ? `<a class="text-link" href="${e(entry.url)}">View details <span>→</span></a>` : ""}
 </li>`;
       }
       return `<li class="timeline-item">
-  <time class="timeline-year">${e(entry.year || "")}</time>
+  ${entry.year ? `<time class="timeline-year">${e(entry.year)}</time>` : ""}
   <div class="timeline-body">
     ${title ? `<h3>${title}</h3>` : ""}
     ${meta ? `<p class="timeline-meta">${meta}</p>` : ""}
