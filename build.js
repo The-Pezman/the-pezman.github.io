@@ -11,6 +11,7 @@ const ROOT = __dirname;
 const SITE_MD = path.join(ROOT, "site.md");
 const DATA_DIR = path.join(ROOT, "data");
 const OUT_DIR = path.join(ROOT, "_site");
+const CSS_FILE = path.join(ROOT, "assets", "css", "site.css");
 const ASSETS_DIR = path.join(ROOT, "assets");
 
 function e(value) {
@@ -661,7 +662,7 @@ class Builder {
 
   renderPage({ title, description, activeId, mainHtml, canonical = null, bodyClass = "" }) {
     const sections = this.fm.sections.filter((section) => section.visible !== false);
-    const css = this.fm.css || "";
+    const css = fs.existsSync(CSS_FILE) ? `<style>\n${fs.readFileSync(CSS_FILE, "utf8")}\n</style>` : "";
     const endpoint = process.env.FORMSPREE_ENDPOINT || this.fm.form_endpoint || "";
     const js = JS_TEMPLATE.replace("__ENDPOINT__", JSON.stringify(endpoint));
     const canonicalTag = canonical ? `<link rel="canonical" href="${e(canonical)}">` : "";
