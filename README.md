@@ -30,7 +30,7 @@ The repository must be named `the-pezman.github.io` for the root URL `https://th
 3. Add secrets `ORCID_CLIENT_ID` and `ORCID_CLIENT_SECRET` for live ORCID data.
 4. Push to `main` or run the workflow manually.
 
-If ORCID credentials are absent, the build uses `data/orcid.json` and continues. Update that cache manually or add credentials for scheduled refreshes.
+If ORCID credentials are absent, the build reads the public ORCID API and refreshes `data/orcid.json`; if that fails, it falls back to the cached data. Add credentials for higher-rate access.
 
 ## Form
 

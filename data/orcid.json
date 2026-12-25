@@ -1,8 +1,22 @@
 {
   "orcid_id": "0000-0002-9667-9251",
-  "fetched_at": null,
-  "works": [],
-  "total": 0,
-  "cached": false,
-  "note": "No cached ORCID data yet. Configure ORCID API credentials or replace this file with a cached response."
+  "fetched_at": "2026-12-25T07:26:58.372Z",
+  "works": [
+    {
+      "title": "Ensuring Social Impact at Every Stage of Technology Research & Development",
+      "year": "2021",
+      "type": "journal-article",
+      "venue": "Journal of Science Policy & Governance",
+      "url": "https://doi.org/10.38126/JSPG180305"
+    },
+    {
+      "title": "The teaching of immunology using educational game paradigms",
+      "year": "2009",
+      "type": "conference-paper",
+      "venue": "Proceedings of the 47th Annual Southeast Regional Conference on - ACM-SE 47",
+      "url": "https://doi.org/10.1145/1566445.1566474"
+    }
+  ],
+  "total": 2,
+  "cached": false
 }

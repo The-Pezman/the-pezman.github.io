@@ -125,14 +125,38 @@ function summarizeOrcidWork(summary) {
   const journal = typeof journalBlock === "object" ? journalBlock.value || "" : "";
   const workIdBlock = summary["work-id"] || {};
   const workId = typeof workIdBlock === "object" ? workIdBlock.value || "" : "";
-  const url = summary.url || (workId ? `https://orcid.org/${workId}` : "");
+  const rawUrl = summary.url || (workId ? `https://orcid.org/${workId}` : "");
+  const url = typeof rawUrl === "string" ? rawUrl : rawUrl?.value || "";
+  const normalizedUrl = String(url || "").replace(/^http:\/\/dx\.doi\.org\//, "https://doi.org/");
   return {
     title: String(title || ""),
     year: String(year || ""),
     type: String(summary.type || ""),
     venue: String(journal || ""),
-    url: String(url || ""),
+    url: normalizedUrl,
   };
+}
+
+async function fetchOrcidWorks(orcidId, token) {
+  const headers = {
+    Accept: "application/json",
+    "User-Agent": "the-pezman-site/1.0 (+https://the-pezman.github.io/)",
+  };
+  if (token) headers.Authorization = `Bearer ${token}`;
+  const response = await fetch(`https://pub.orcid.org/v3.0/${encodeURIComponent(orcidId)}/works`, { headers });
+  if (!response.ok) throw new Error(`ORCID works HTTP ${response.status}`);
+  const payload = await response.json();
+  const works = [];
+  for (const group of payload.group || []) {
+    for (const summary of group["work-summary"] || []) {
+      const work = summarizeOrcidWork(summary);
+      if (work.title) works.push(work);
+    }
+  }
+  works.sort((a, b) =>
+    String(b.year || "").localeCompare(String(a.year || "")) || a.title.localeCompare(b.title)
+  );
+  return works;
 }
 
 async function fetchOrcid(fm, data) {
@@ -151,40 +175,24 @@ async function fetchOrcid(fm, data) {
   }
   const clientId = (process.env.ORCID_CLIENT_ID || "").trim();
   const clientSecret = (process.env.ORCID_CLIENT_SECRET || "").trim();
-  if (!clientId || !clientSecret) {
-const result = { ...cache, orcid_id: orcidId, cached: true };
-  return result;
-  }
-  try {
-    const tokenResponse = await fetch("https://orcid.org/oauth/token", {
-      method: "POST",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/x-www-form-urlencoded",
-        Authorization: `Basic ${Buffer.from(`${clientId}:${clientSecret}`).toString("base64")}`,
-      },
-      body: "grant_type=client_credentials&scope=/read-public",
-    });
-    if (!tokenResponse.ok) throw new Error(`ORCID token HTTP ${tokenResponse.status}`);
-    const tokenPayload = await tokenResponse.json();
-    const worksResponse = await fetch(`https://pub.orcid.org/v3.0/${orcidId}/works`, {
-      headers: {
-        Accept: "application/json",
-        Authorization: `Bearer ${tokenPayload.access_token}`,
-      },
-    });
-    if (!worksResponse.ok) throw new Error(`ORCID works HTTP ${worksResponse.status}`);
-    const payload = await worksResponse.json();
-    const works = [];
-    for (const group of payload.group || []) {
-      for (const summary of group["work-summary"] || []) {
-        const work = summarizeOrcidWork(summary);
-        if (work.title) works.push(work);
-      }
+try {
+    let works;
+    if (clientId && clientSecret) {
+      const tokenResponse = await fetch("https://orcid.org/oauth/token", {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/x-www-form-urlencoded",
+          Authorization: `Basic ${Buffer.from(`${clientId}:${clientSecret}`).toString("base64")}`,
+        },
+        body: "grant_type=client_credentials&scope=/read-public",
+      });
+      if (!tokenResponse.ok) throw new Error(`ORCID token HTTP ${tokenResponse.status}`);
+      const tokenPayload = await tokenResponse.json();
+      works = await fetchOrcidWorks(orcidId, tokenPayload.access_token);
+    } else {
+      works = await fetchOrcidWorks(orcidId, null);
     }
-    works.sort((a, b) =>
-      String(b.year || "").localeCompare(String(a.year || "")) || a.title.localeCompare(b.title)
-    );
     const result = {
       orcid_id: orcidId,
       fetched_at: new Date().toISOString(),
@@ -272,7 +280,7 @@ async function renderOrcid(fm, data) {
   });
   const itemsHtml = items.length
     ? items.join("")
-    : '<li class="orcid-empty">ORCID data will appear after the first cached refresh. Add ORCID API credentials or replace data/orcid.json with a cached response.</li>';
+    : '<li class="orcid-empty">No public works are available on this ORCID record yet.</li>';
   return (
     '<section class="orcid-block">' +
     '<div class="section-heading">' +

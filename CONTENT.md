@@ -15,7 +15,7 @@ Replace every bracketed placeholder in `site.md`, then run `npm ci && npm run bu
 ## Sections
 
 - [ ] Home: replace the timeline entries in the Home component.
-- [ ] Research & Writing: replace the non-academic writing entries. ORCID content comes from `data/orcid.json` or a live API refresh.
+- [ ] Research & Writing: replace the non-academic writing entries. ORCID content comes from the public ORCID API (or `data/orcid.json` as a fallback).
 - [ ] Public Speaking: replace the featured talk and timeline entries.
 - [ ] Voice Acting: replace the demo title, credits, and transcript. Replace `assets/audio/placeholder.wav` with real audio.
 - [ ] Spirituality: replace technique names, descriptions, and tags.
