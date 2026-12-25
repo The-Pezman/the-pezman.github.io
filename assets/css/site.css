@@ -631,11 +631,10 @@
       border-bottom:1px solid var(--line);
     }
     .audio-head{
-      display:flex;
-      justify-content:center;
+      display:grid;
+      grid-template-columns:1fr auto 1fr;
       gap:24px;
       align-items:center;
-      flex-wrap:wrap;
       margin-bottom:12px;
     }
     .audio-head h3{
@@ -643,14 +642,20 @@
       font-size:clamp(1.2rem,2vw,1.6rem);
       line-height:1.15;
       font-weight:500;
+      justify-self:start;
     }
     .audio-duration{
       font-family:var(--mono);
       font-size:24px;
       color:var(--muted);
       white-space:nowrap;
+      justify-self:end;
     }
-    .audio-item audio{width:100%;max-width:560px}
+    .audio-head audio{
+      justify-self:center;
+      width:100%;
+      max-width:560px;
+    }
     .video-list{
       list-style:none;
       margin:0;
@@ -687,6 +692,7 @@
       margin:8px 0 0;
       color:var(--muted);
       font-size:1.1rem;
+      text-align:center;
     }
     .audio-item details{
       margin-top:12px;
@@ -697,6 +703,7 @@
       margin:0 0 8px;
       font-size:1.1rem;
       color:var(--body);
+      text-align:center;
     }
     .audio-item summary{
       cursor:pointer;

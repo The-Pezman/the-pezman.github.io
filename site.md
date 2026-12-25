@@ -146,7 +146,7 @@ max: 12
 <!-- id: voice-acting -->
 ## Voice Acting
 
-Building on my experience as a stage actor in high school and college, I have recorded voice acting demos that demonstrate my suitability for a wide variety
+Building on my experience as a stage actor in high school and college, I have recorded voice acting demos that demonstrate my suitability for a variety of different instructional, narration and animation projects.
 
 ::: audio
 - title: "Instructional/Educational"
@@ -155,7 +155,33 @@ Building on my experience as a stage actor in high school and college, I have re
   credits: "Voice Actor"
   transcript: |
     To get to the active program or window, ensure that you maximize your viewfinder. You can find this over near the icon where your IP address is located. Once you navigate to your active program, ensure that you are logged into the main console - using the username and password provided to you in your email, upon registration.  Should you be unsuccessful at this stage, head on over to www.science.inc/help-me.
+:::
 
+::: audio
+- title: "Commercial"
+  src: "assets/audio/commercial.mp3"
+  role: "Demo Reel"
+  credits: "Voice Actor"
+  transcript: |
+    Tired of slow internet speeds and unreliable connections? NovaNet is here to change the game. Our cutting-edge mesh technology delivers blazing fast speeds to every corner of your home. No more buffering. No more dead zones. Experience seamless streaming, online gaming, and video conferencing. NovaNet is your gateway to a hyperconnected world. Upgrade your home, upgrade your connections, and upgrade your life with NovaNet today!
+:::
+
+::: audio
+- title: "Audiobook Narration"
+  src: "assets/audio/audiobook.mp3"
+  role: "Demo Reel"
+  credits: "Voice Actor"
+  transcript: |
+    As fresh snow blanketed the grounds of the kingdom, the White Knight gazed out upon the sprawling valley. He sighed to himself, and said, "I must be the loneliest knight in all the land." All of a sudden, the White Knight spotted a strange creature wandering up the snowy path towards him. As the distance between the knight and the creature shrank, he saw that it was a cow. "Who... who goes there?" the White Knight stammered. To his surprise, a gentle voice responded. "It is I, Maria, a calf who has found herself far from home."
+:::
+
+::: audio
+- title: "Documentary Narration"
+  src: "assets/audio/documentary.mp3"
+  role: "Demo Reel"
+  credits: "Voice Actor"
+  transcript: |
+    Dawn breaks across the plains of the Serengeti, bathing it in a soft light that makes the landscape seem almost ethereal. The shrill sounds of birds, insects, and other wildlife fill the air. They have all emerged for the same reason. The dry season has ended. There is life, once again. Elsewhere, the king of one of the largest lion prides in the Serengeti has also awakened. He has successfully brought his pride through one of the worst dry seasons in history. But that is not the end of his troubles, nor is it just the beginning. This is a story of survival, endurance, hardship, and family. This is the reign of a king.
 :::
 
 ### Testimonials
