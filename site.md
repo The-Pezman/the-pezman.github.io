@@ -108,10 +108,16 @@ max: 12
 ## Tutoring
 
 ::: subjects
-- subject: "[Subject placeholder]"
-  years: 3
-- subject: "[Subject placeholder]"
-  years: 5
+- subject: Mathematics - Elementary through Calculus II
+  years: 20
+- subject: Introductory Programming, Computer Science I & II, Analysis of Algorithms, Java, Python, HTML/CSS/Javascript
+  years: 15
+- subject: Data Analysis & Visualization: Statistics, R, Python, Graphing 
+  years: 10
+- subject: Expository Writing: Essays, 
+  years: 25
+- subject: Standardized Tests: SAT, GRE, GMAT 
+  years: 10
 :::
 
 ### Testimonials
@@ -186,7 +192,7 @@ Building on my experience as a stage actor in high school and college, I have re
   role: "Demo Reel"
   credits: "Voice Actor"
   transcript: |
-    You dumbass! Kick logic out and do the impossible - remember that. That's the way Team Gurren roolls. Just do it! I know you can do it, buddy! Listen Simone, don't believe in yourself - believe in me! Believe in the Kamina who believes in you!
+    You dumbass! Kick logic out and do the impossible - remember that. That's the way Team Gurren rolls. Just do it! I know you can do it, buddy! Listen Simone, don't believe in yourself - believe in me! Believe in the Kamina who believes in you!
 :::
 
 ::: audio

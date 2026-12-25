@@ -709,7 +709,7 @@ class Builder {
 </header>`;
   }
 
-  renderFooter() {
+  async renderFooter() {
     const name = e(this.fm.name || "[Your Name]");
     const linkedin = e(this.fm.linkedin_url || "");
     const linkedinFavicon = this.fm.linkedin_favicon || "";
@@ -726,19 +726,22 @@ class Builder {
     const onairLink = onairUrl
       ? faviconLink(e(onairUrl), "onAir Networks profile", onairFavicon, "onAir")
       : "";
+    const contactHtml = await this.renderContact();
     return `<footer class="site-footer">
   <div class="footer-brand">© ${new Date().getFullYear()} ${name}</div>
   <p class="footer-note">Made with <a href="https://kilo.ai" target="_blank" rel="noopener noreferrer">Kilocode</a></p>
   <div class="footer-links">${linkedinLink}${orcidLink}${onairLink}</div>
+  <div class="footer-contact">${contactHtml}</div>
 </footer>`;
   }
 
-  renderPage({ title, description, activeId, mainHtml, canonical = null, bodyClass = "" }) {
+  async renderPage({ title, description, activeId, mainHtml, canonical = null, bodyClass = "" }) {
     const sections = this.fm.sections.filter((section) => section.visible !== false);
     const css = fs.existsSync(CSS_FILE) ? `<style>\n${fs.readFileSync(CSS_FILE, "utf8")}\n</style>` : "";
     const endpoint = process.env.FORMSPREE_ENDPOINT || this.fm.form_endpoint || "";
     const js = JS_TEMPLATE.replace("__ENDPOINT__", JSON.stringify(endpoint));
     const canonicalTag = canonical ? `<link rel="canonical" href="${e(canonical)}">` : "";
+    const footerHtml = await this.renderFooter();
     return `<!doctype html>
 <html lang="en">
 <head>
@@ -752,7 +755,7 @@ ${css}
 <body class="${e(bodyClass)}">
 ${this.renderHeader(activeId, sections)}
 <main>${mainHtml}</main>
-${this.renderFooter()}
+${footerHtml}
 <script>${js}</script>
 </body>
 </html>`;
@@ -795,7 +798,7 @@ ${this.renderFooter()}
       title: this.fm.title || "[Your Name]",
       description: this.fm.description || "",
       activeId: "home",
-      mainHtml: hero + accomplishments + index + this.renderContact(),
+      mainHtml: hero + accomplishments + index,
       canonical: this.baseUrl,
     });
   }
@@ -823,7 +826,7 @@ ${this.renderFooter()}
     });
   }
 
-  render404() {
+  async render404() {
     const main =
       '<div class="not-found"><h1>404</h1><p>That page could not be found.</p><p><a class="btn btn-primary" href="/">Back home</a></p></div>';
     return this.renderPage({
@@ -985,7 +988,7 @@ async function main() {
     pageCount += 1;
   }
 
-  fs.writeFileSync(path.join(OUT_DIR, "404.html"), builder.render404(), "utf8");
+  fs.writeFileSync(path.join(OUT_DIR, "404.html"), await builder.render404(), "utf8");
   console.log(`Built ${pageCount} pages plus 404 into _site`);
 }
 
