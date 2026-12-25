@@ -498,8 +498,8 @@ function renderAudio(data) {
       return `<li class="audio-item">
   <div class="audio-head">
     <h3>${title}</h3>
-    ${duration ? `<span class="audio-duration">${duration}</span>` : ""}
     <audio controls preload="none" src="${src}"></audio>
+    ${duration ? `<span class="audio-duration">${duration}</span>` : ""}
   </div>
   ${metaHtml}
   ${details}
