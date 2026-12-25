@@ -274,25 +274,33 @@ css: |
     }
     .section + .section{border-top:1px solid var(--line)}
     .section-heading{
-      display:grid;
-      grid-template-columns:minmax(0,1fr) minmax(240px,.42fr);
+      display:flex;
+      justify-content:space-between;
+      align-items:baseline;
       gap:24px;
-      align-items:end;
       margin-bottom:clamp(24px,4vw,44px);
     }
+    .section-heading > div{
+      flex:1;
+      text-align:center;
+    }
     .section-heading h2{
-      margin:8px 0 0;
-      font-size:clamp(2rem,4vw,3.4rem);
+      margin:0;
+      font-size:clamp(2.5rem,5vw,4.5rem);
       line-height:1;
       letter-spacing:-.035em;
       font-weight:500;
     }
-    .section-note{
-      justify-self:end;
-      max-width:38ch;
+    .section-heading p{
       margin:0;
-      color:var(--muted);
+      text-align:right;
       font-size:1rem;
+      color:var(--muted);
+    }
+    .orcid-status-inline{
+      margin:0;
+      white-space:nowrap;
+    }
       line-height:1.5;
     }
     .timeline{
@@ -546,7 +554,7 @@ css: |
       flex-direction:column;
       gap:4px;
       font-family:var(--sans);
-      font-size:10px;
+      font-size:12px;
       letter-spacing:.1em;
       text-transform:uppercase;
       color:var(--muted);
@@ -556,6 +564,7 @@ css: |
       font-size:clamp(1.2rem,2vw,1.6rem);
       line-height:1.15;
       font-weight:500;
+      text-align:center;
     }
     .orcid-item p{
       max-width:70ch;
@@ -918,6 +927,15 @@ css: |
 ::: orcid
 id: "0000-0002-9667-9251"
 max: 12
+:::
+
+::: review
+- title: "[Review title placeholder]"
+  venue: "[Journal name]"
+  role: "Reviewer"
+  year: 2026
+  url: "https://example.com/"
+  description: "Replace this with your peer review entry. Add as many entries as needed."
 :::
 
 ### Non-academic writing

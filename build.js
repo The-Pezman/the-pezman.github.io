@@ -359,12 +359,11 @@ async function renderOrcid(fm, data) {
     '<section class="orcid-block">' +
     '<div class="section-heading">' +
     "<div><h2>Academic writing</h2></div>" +
-    `<p class="section-note">Public works from ORCID, newest first. ${works.length} shown.</p>` +
+    `<p class="orcid-status orcid-status-inline">${e(statusBits.join(" · "))} · <a href="https://orcid.org/${e(orcidId)}" target="_blank" rel="noopener noreferrer">View full ORCID record <span>→</span></a></p>` +
     "</div>" +
-    `<p class="orcid-status">${e(statusBits.join(" · "))} · <a href="https://orcid.org/${e(orcidId)}" target="_blank" rel="noopener noreferrer">View full ORCID record <span>→</span></a></p>` +
     `<ol class="orcid-list">${workItemsHtml}</ol>` +
     (reviews.length
-      ? `<div class="section-heading"><div><h2>Journal reviews</h2></div></div><ol class="orcid-list">${reviewItemsHtml}</ol>`
+      ? `<div class="section-heading"><div><h2>Journal reviews</h2></div><p class="orcid-status orcid-status-inline">${reviews.length} shown.</p></div><ol class="orcid-list">${reviewItemsHtml}</ol>`
       : "") +
     "</section>"
   );
@@ -385,6 +384,27 @@ function renderWriting(data) {
   <div><h3>${title}</h3>${description}${link}</div>
 </li>`;
     });
+  return `<ol class="writing-list">${items.join("")}</ol>`;
+}
+
+function renderReview(data) {
+  if (!Array.isArray(data)) return '<p class="component-error">Review list expects a list.</p>';
+  const entries = data.filter((entry) => entry && typeof entry === "object");
+  entries.sort((a, b) => String(b.year || "").localeCompare(String(a.year || "")));
+  const items = entries.map((entry) => {
+    const title = e(entry.title || "");
+    const year = e(entry.year || "");
+    const venue = e(entry.venue || "");
+    const role = e(entry.role || "");
+    const description = entry.description ? mdHtml(entry.description) : "";
+    const url = entry.url || "";
+    const link = url ? `<a class="text-link" href="${e(url)}">View review <span>→</span></a>` : "";
+    const meta = [venue, role].filter(Boolean).map(e).join(" · ");
+    return `<li class="writing-item">
+  <div class="writing-meta">${year}</div>
+  <div><h3>${title}</h3>${meta ? `<p class="timeline-meta">${e(meta)}</p>` : ""}${description}${link}</div>
+</li>`;
+  });
   return `<ol class="writing-list">${items.join("")}</ol>`;
 }
 
@@ -459,6 +479,7 @@ class Builder {
     if (name === "featured") return renderFeatured(data);
     if (name === "orcid") return renderOrcid(this.fm, data);
     if (name === "writing") return renderWriting(data);
+    if (name === "review") return renderReview(data);
     if (name === "audio") return renderAudio(data);
     if (name === "gallery") return renderGallery(data);
     if (name === "techniques") return renderTechniques(data);
