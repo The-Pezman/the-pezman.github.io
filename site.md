@@ -130,7 +130,7 @@ css: |
     }
     .wordmark{
       font-family:var(--serif);
-      font-size:2rem;
+      font-size:40px;
       letter-spacing:-.02em;
       text-decoration:none;
       white-space:nowrap;
