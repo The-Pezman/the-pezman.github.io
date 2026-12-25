@@ -43,10 +43,6 @@ function iconSvg(name) {
   return icons[name] || icons.research;
 }
 
-function linkedinIcon() {
-  return '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 4.98 0ZM.4 8.2h4.2V24H.4Zm7.2 0h4.1v2.2h.1c.6-1 2-2 4.2-2 4.5 0 5.4 3 5.4 6.9V24h-4.2v-7.1c0-1.7-.1-3.8-2.4-3.8-2.4 0-2.8 1.9-2.8 3.7V24H7.6Z"/></svg>';
-}
-
 function readSite() {
   const text = fs.readFileSync(SITE_MD, "utf8");
   const match = text.match(/^---\s*\n([\s\S]*?)\n---\s*(?:\n|$)([\s\S]*)$/);
@@ -609,12 +605,13 @@ class Builder {
   renderFooter() {
     const name = e(this.fm.name || "[Your Name]");
     const linkedin = e(this.fm.linkedin_url || "");
+    const linkedinFavicon = this.fm.linkedin_favicon || "";
     const orcid = e(this.fm.orcid || "");
     const orcidFavicon = this.fm.orcid_favicon || "";
     const onairUrl = this.fm.onair_url || "";
     const onairFavicon = this.fm.onair_favicon || "";
     const linkedinLink = linkedin
-      ? `<a href="${linkedin}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">${linkedinIcon()}</a>`
+      ? `<a href="${linkedin}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">${linkedinFavicon ? `<img src="${e(assetUrl(linkedinFavicon))}" alt="" width="20" height="20">` : "LinkedIn"}</a>`
       : "";
     const orcidLink = orcid
       ? `<a href="https://orcid.org/${orcid}" target="_blank" rel="noopener noreferrer" aria-label="ORCID profile">${orcidFavicon ? `<img src="${e(assetUrl(orcidFavicon))}" alt="" width="20" height="20">` : "ORCID"}</a>`

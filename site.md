@@ -4,6 +4,7 @@ title: "Jeremy Pesner — Research, Writing & Performance"
 description: "A personal site covering research, writing, speaking, voice work, spirituality, art, music, and modeling."
 orcid: "0000-0002-9667-9251"
 linkedin_url: "https://linkedin.com/in/jeremypesner"
+linkedin_favicon: "assets/images/linkedin-favicon.ico"
 onair_url: "https://onair.cc/jeremy-pesner"
 onair_favicon: "assets/images/onair-favicon.ico"
 orcid_favicon: "assets/images/orcid-favicon.ico"
@@ -700,7 +701,8 @@ css: |
     }
     .gallery-grid{
       display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
       border-top:1px solid var(--ink);
       border-left:1px solid var(--ink);
     }
@@ -716,8 +718,8 @@ css: |
     }
     .gallery-link img{
       width:100%;
-      aspect-ratio:4/3;
-      object-fit:cover;
+      height:auto;
+      display:block;
       transition:transform .4s ease;
     }
     .gallery-item:hover .gallery-link img{transform:scale(1.02)}
@@ -796,11 +798,10 @@ css: |
       font-family:var(--sans);
       font-size:24px;
     }
-    .footer-links a{color:var(--ink);text-decoration:none}
-    .footer-links a:hover{color:var(--accent)}
-    .footer-links svg{width:40px;height:40px}
-    .footer-links img{width:40px;height:40px;vertical-align:middle;filter:grayscale(1) brightness(0.2) contrast(2)}
-    .footer-links a:hover img{filter:none}
+    .footer-links a{color:var(--ink);text-decoration:none;position:relative;display:inline-flex;align-items:center}
+    .footer-links a::after{content:"";position:absolute;inset:0;background:var(--accent);mix-blend-mode:multiply;opacity:0;transition:opacity .35s ease;pointer-events:none}
+    .footer-links a:hover::after{opacity:.4}
+    .footer-links img{width:40px;height:40px;vertical-align:middle}
     .footer-note{
       margin:0;
       font-family:var(--sans);
@@ -835,18 +836,29 @@ css: |
       position:fixed;
       inset:0;
       z-index:100;
-      display:none;
+      display:grid;
       place-items:center;
       padding:24px;
+      background:rgba(28,27,24,0);
+      opacity:0;
+      visibility:hidden;
+      transition:opacity .4s ease,visibility .4s ease,background .4s ease;
+    }
+    .lightbox.is-open{
+      opacity:1;
+      visibility:visible;
       background:rgba(28,27,24,.92);
     }
-    .lightbox.is-open{display:grid}
     .lightbox figure{
       max-width:min(1100px,92vw);
       margin:0;
       padding:16px;
       background:var(--paper);
+      opacity:0;
+      transform:scale(.94);
+      transition:opacity .45s ease,transform .45s ease;
     }
+    .lightbox.is-open figure{opacity:1;transform:none}
     .lightbox img{
       display:block;
       max-width:100%;
@@ -886,6 +898,7 @@ css: |
       .contact-inner{grid-template-columns:1fr}
       .technique-item{grid-template-columns:1fr}
       .tag-list{justify-content:flex-start}
+      .gallery-grid{grid-template-columns:1fr}
     }
     @media (max-width:680px){
       .header-inner{padding:12px 16px}
@@ -1061,26 +1074,20 @@ Intro prose placeholder. Replace this with a short introduction to your modeling
 ::: gallery
 - src: "assets/images/modeling/jeremy1-thumb.jpg"
   alt: "Modeling photo one"
-  caption: "Portfolio 01"
   full: "assets/images/modeling/jeremy1.jpg"
 - src: "assets/images/modeling/jeremy2-thumb.jpg"
   alt: "Modeling photo two"
-  caption: "Portfolio 02"
   full: "assets/images/modeling/jeremy2.jpg"
 - src: "assets/images/modeling/jeremy3-thumb.jpg"
   alt: "Modeling photo three"
-  caption: "Portfolio 03"
   full: "assets/images/modeling/jeremy3.jpg"
 - src: "assets/images/modeling/jeremy4-thumb.jpg"
   alt: "Modeling photo four"
-  caption: "Portfolio 04"
   full: "assets/images/modeling/jeremy4.jpg"
 - src: "assets/images/modeling/jeremy5-thumb.jpg"
   alt: "Modeling photo five"
-  caption: "Portfolio 05"
   full: "assets/images/modeling/jeremy5.jpg"
 - src: "assets/images/modeling/jeremy6-thumb.jpg"
   alt: "Modeling photo six"
-  caption: "Portfolio 06"
   full: "assets/images/modeling/jeremy6.jpg"
 :::
