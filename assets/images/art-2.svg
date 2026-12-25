@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Artwork placeholder two</title>
+  <desc id="desc">An abstract dark-color artwork placeholder.</desc>
+  <rect width="1200" height="900" fill="#1c1b18"/>
+  <circle cx="600" cy="430" r="300" fill="none" stroke="#d7dfcf" stroke-width="10" opacity="0.6"/>
+  <path d="M260 680c180-260 420-300 680-180" fill="none" stroke="#d9b98f" stroke-width="26" opacity="0.8"/>
+  <rect x="760" y="180" width="260" height="180" fill="#2f5a4b"/>
+  <text x="600" y="820" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" letter-spacing="2" fill="#f4f0e6">ARTWORK 02</text>
+</svg>

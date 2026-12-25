@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Modeling placeholder one</title>
+  <desc id="desc">An abstract modeling portrait placeholder.</desc>
+  <rect width="1200" height="900" fill="#cfc5b3"/>
+  <path d="M360 900c40-260 180-420 360-420s320 160 360 420" fill="none" stroke="#1c1b18" stroke-width="10" opacity="0.5"/>
+  <circle cx="600" cy="330" r="170" fill="none" stroke="#1c1b18" stroke-width="10" opacity="0.5"/>
+  <text x="600" y="800" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" letter-spacing="2" fill="#3b3831">MODELING 01</text>
+</svg>

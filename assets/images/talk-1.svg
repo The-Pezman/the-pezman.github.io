@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Talk placeholder</title>
+  <desc id="desc">A dark green talk-stage placeholder with a simple microphone icon.</desc>
+  <rect width="1200" height="800" fill="#243b34"/>
+  <circle cx="600" cy="360" r="220" fill="none" stroke="#d7dfcf" stroke-width="2" opacity="0.35"/>
+  <rect x="540" y="220" width="120" height="220" rx="60" fill="none" stroke="#f4f0e6" stroke-width="4"/>
+  <path d="M490 340h220v90a110 110 0 0 1-220 0z" fill="none" stroke="#f4f0e6" stroke-width="4"/>
+  <path d="M600 450v110" stroke="#f4f0e6" stroke-width="4"/>
+  <text x="600" y="700" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" letter-spacing="2" fill="#f4f0e6">TALK PLACEHOLDER</text>
+</svg>

@@ -1,0 +1,733 @@
+#!/usr/bin/env node
+// Build the personal site from site.md into _site for GitHub Pages.
+
+const fs = require("fs");
+const path = require("path");
+const marked = require("marked");
+const yaml = require("js-yaml");
+
+const ROOT = __dirname;
+const SITE_MD = path.join(ROOT, "site.md");
+const DATA_DIR = path.join(ROOT, "data");
+const OUT_DIR = path.join(ROOT, "_site");
+const ASSETS_DIR = path.join(ROOT, "assets");
+
+function e(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function urlFor(sectionId) {
+  return sectionId === "home" ? "/" : `/${sectionId}/`;
+}
+
+function assetUrl(value) {
+  const cleaned = String(value ?? "").trim();
+  if (!cleaned) return "";
+  return cleaned.startsWith("/") ? cleaned : `/${cleaned}`;
+}
+
+function iconSvg(name) {
+  const icons = {
+    home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg>',
+    research: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h7M9 16h7"/></svg>',
+    speaking: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h12v11H9l-5 4V6z"/><path d="M16 9h3l3 3-3 3h-3"/><path d="M7 10h7M7 13h5"/></svg>',
+    voice: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M6 11v1a6 6 0 0 0 12 0v-1"/><path d="M12 18v3"/></svg>',
+    spirit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4c-2 2-3 4-3 7 0 2 1 3 3 5 2-2 3-3 3-5 0-3-1-5-3-7z"/><path d="M12 9c-1.5 1-2 2.5-2 4 0 1 .7 2 2 3 1.3-1 2-2 2-3 0-1.5-.5-3-2-4z"/><path d="M12 9c1.5 1 2 2.5 2 4 0 1-.7 2-2 3-1.3-1-2-2-2-3 0-1.5.5-3 2-4z"/></svg>',
+    music: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>',
+    model: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h11v9H4z"/><circle cx="15" cy="12" r="3"/><path d="M17 14l3 3"/><path d="M4 18h16"/></svg>',
+  };
+  return icons[name] || icons.research;
+}
+
+function linkedinIcon() {
+  return '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 4.98 0ZM.4 8.2h4.2V24H.4Zm7.2 0h4.1v2.2h.1c.6-1 2-2 4.2-2 4.5 0 5.4 3 5.4 6.9V24h-4.2v-7.1c0-1.7-.1-3.8-2.4-3.8-2.4 0-2.8 1.9-2.8 3.7V24H7.6Z"/></svg>';
+}
+
+function readSite() {
+  const text = fs.readFileSync(SITE_MD, "utf8");
+  const match = text.match(/^---\s*\n([\s\S]*?)\n---\s*(?:\n|$)([\s\S]*)$/);
+  if (!match) throw new Error("site.md: missing YAML frontmatter");
+  const frontmatter = yaml.load(match[1]) || {};
+  return { frontmatter, body: match[2] };
+}
+
+const COMPONENT_RE = /^::: ([A-Za-z0-9_-]+)[ \t]*\n([\s\S]*?)^:::[ \t]*$/gm;
+
+function extractComponents(body) {
+  const components = [];
+  const replaced = body.replace(COMPONENT_RE, (_match, name, raw) => {
+    const index = components.length;
+    components.push([name, raw]);
+    return `<!--COMPONENT:${index}-->`;
+  });
+  return { body: replaced, components };
+}
+
+function parseComponent(raw) {
+  const text = raw.trim();
+  if (!text) return [];
+  try {
+    const data = yaml.load(text);
+    return Array.isArray(data) ? data : [data];
+  } catch (_error) {
+    try {
+      const data = JSON.parse(text);
+      return Array.isArray(data) ? data : [data];
+    } catch (_error) {
+      return {};
+    }
+  }
+}
+
+const SECTION_RE =
+  /<!--\s*id:\s*([A-Za-z0-9_-]+)\s*-->\s*\n##\s+([\s\S]*?)\s*\n([\s\S]*?)(?=\n<!--\s*id:\s*|$)/;
+
+function parseSections(body) {
+  const sections = {};
+  // The global regex is used below; this placeholder keeps the intent explicit.
+  const regex = new RegExp(SECTION_RE.source, "g");
+  let matchPart;
+  while ((matchPart = regex.exec(body)) !== null) {
+    const sectionId = matchPart[1].trim();
+    const title = matchPart[2].trim();
+    const content = matchPart[3];
+    sections[sectionId] = { title, content };
+  }
+  return sections;
+}
+
+function formatDate(value) {
+  if (!value) return "not yet available";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  return date.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+}
+
+function mdHtml(markdown) {
+  return marked.parse(String(markdown));
+}
+
+function summarizeOrcidWork(summary) {
+  const titleBlock = summary.title || {};
+  const titleValue = titleBlock.title || {};
+  const title = typeof titleValue === "object" ? titleValue.value || "" : titleValue || "";
+  const dateBlock = summary["publication-date"] || {};
+  const year = (dateBlock.year || {}).value || "";
+  const journalBlock = summary["journal-title"] || {};
+  const journal = typeof journalBlock === "object" ? journalBlock.value || "" : "";
+  const workIdBlock = summary["work-id"] || {};
+  const workId = typeof workIdBlock === "object" ? workIdBlock.value || "" : "";
+  const url = summary.url || (workId ? `https://orcid.org/${workId}` : "");
+  return {
+    title: String(title || ""),
+    year: String(year || ""),
+    type: String(summary.type || ""),
+    venue: String(journal || ""),
+    url: String(url || ""),
+  };
+}
+
+async function fetchOrcid(fm, data) {
+  const orcidId = String((data && data.id) || fm.orcid || "").trim();
+  if (!orcidId) {
+    return { works: [], fetched_at: null, cached: false, error: "missing_orcid_id" };
+  }
+  const cachePath = path.join(DATA_DIR, "orcid.json");
+  let cache = {};
+  if (fs.existsSync(cachePath)) {
+    try {
+      cache = JSON.parse(fs.readFileSync(cachePath, "utf8"));
+    } catch (_error) {
+      cache = {};
+    }
+  }
+  const clientId = (process.env.ORCID_CLIENT_ID || "").trim();
+  const clientSecret = (process.env.ORCID_CLIENT_SECRET || "").trim();
+  if (!clientId || !clientSecret) {
+const result = { ...cache, orcid_id: orcidId, cached: true };
+  return result;
+  }
+  try {
+    const tokenResponse = await fetch("https://orcid.org/oauth/token", {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/x-www-form-urlencoded",
+        Authorization: `Basic ${Buffer.from(`${clientId}:${clientSecret}`).toString("base64")}`,
+      },
+      body: "grant_type=client_credentials&scope=/read-public",
+    });
+    if (!tokenResponse.ok) throw new Error(`ORCID token HTTP ${tokenResponse.status}`);
+    const tokenPayload = await tokenResponse.json();
+    const worksResponse = await fetch(`https://pub.orcid.org/v3.0/${orcidId}/works`, {
+      headers: {
+        Accept: "application/json",
+        Authorization: `Bearer ${tokenPayload.access_token}`,
+      },
+    });
+    if (!worksResponse.ok) throw new Error(`ORCID works HTTP ${worksResponse.status}`);
+    const payload = await worksResponse.json();
+    const works = [];
+    for (const group of payload.group || []) {
+      for (const summary of group["work-summary"] || []) {
+        const work = summarizeOrcidWork(summary);
+        if (work.title) works.push(work);
+      }
+    }
+    works.sort((a, b) =>
+      String(b.year || "").localeCompare(String(a.year || "")) || a.title.localeCompare(b.title)
+    );
+    const result = {
+      orcid_id: orcidId,
+      fetched_at: new Date().toISOString(),
+      works,
+      total: works.length,
+      cached: false,
+    };
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+    fs.writeFileSync(cachePath, `${JSON.stringify(result, null, 2)}\n`, "utf8");
+    return result;
+  } catch (error) {
+    const result = { ...cache, orcid_id: orcidId, cached: true, error: error.message };
+    return result;
+  }
+}
+
+function renderTimeline(data) {
+  if (!Array.isArray(data)) return '<p class="component-error">Timeline expects a list.</p>';
+  const items = data
+    .filter((entry) => entry && typeof entry === "object")
+    .map((entry) => {
+      const title = e(entry.title || entry.role || "");
+      const org = e(entry.org || entry.event || "");
+      const location = e(entry.location || "");
+      const meta = [org, location].filter(Boolean).join(" · ");
+      const description = entry.description ? mdHtml(entry.description) : "";
+      const url = entry.url || "";
+      const link = url ? `<a class="text-link" href="${e(url)}">View details <span>→</span></a>` : "";
+      return `<li class="timeline-item">
+  <time class="timeline-year">${e(entry.year || "")}</time>
+  <div class="timeline-body">
+    ${title ? `<h3>${title}</h3>` : ""}
+    ${meta ? `<p class="timeline-meta">${meta}</p>` : ""}
+    ${description}${link}
+  </div>
+</li>`;
+    });
+  return `<ol class="timeline">${items.join("")}</ol>`;
+}
+
+function renderFeatured(data) {
+  if (!data || typeof data !== "object") return '<p class="component-error">Featured talk expects an object.</p>';
+  const title = e(data.title || "");
+  const meta = [data.event || "", data.date || ""].filter(Boolean).join(" · ");
+  const description = data.description ? mdHtml(data.description) : "";
+  const url = data.url || "";
+  const link = url ? `<a class="btn btn-primary" href="${e(url)}">Talk details <span>→</span></a>` : "";
+  return (
+    '<article class="featured-talk">' +
+    '<div class="featured-copy">' +
+    '<p class="eyebrow">Featured talk</p>' +
+    (title ? `<h3>${title}</h3>` : "") +
+    (meta ? `<p class="timeline-meta">${e(meta)}</p>` : "") +
+    `${description}${link}` +
+    "</div>" +
+    '<div class="featured-visual" aria-hidden="true">' +
+    iconSvg("speaking") +
+    "</div></article>"
+  );
+}
+
+async function renderOrcid(fm, data) {
+  const content = Array.isArray(data) && data.length ? data[0] : data || {};
+  const orcidId = String(content.id || fm.orcid || "");
+  const maxItems = Number(content.max || fm.orcid_max || 12);
+  const result = await fetchOrcid(fm, content);
+  const works = result.works || [];
+  const fetchedAt = result.fetched_at;
+  const cached = Boolean(result.cached);
+  const error = result.error;
+  const statusBits = [];
+  if (fetchedAt) statusBits.push(`Updated ${formatDate(fetchedAt)}`);
+  else if (cached) statusBits.push("Cached data");
+  else statusBits.push("No cached data yet");
+  if (cached && error) statusBits.push("Live fetch unavailable");
+  const items = works.slice(0, maxItems).map((work) => {
+    const meta = [work.type, work.venue].filter(Boolean).map(e).join(" · ");
+    const link = work.url
+      ? `<a class="text-link" href="${e(work.url)}">View publication <span>→</span></a>`
+      : "";
+    return `<li class="orcid-item">
+  <div class="orcid-meta"><span>${meta}</span><span>${e(work.year)}</span></div>
+  <div><h3>${e(work.title)}</h3>${link}</div>
+</li>`;
+  });
+  const itemsHtml = items.length
+    ? items.join("")
+    : '<li class="orcid-empty">ORCID data will appear after the first cached refresh. Add ORCID API credentials or replace data/orcid.json with a cached response.</li>';
+  return (
+    '<section class="orcid-block">' +
+    '<div class="section-heading">' +
+    "<div><p class=\"eyebrow\">ORCID</p><h2>Academic writing</h2></div>" +
+    `<p class="section-note">Public works from ORCID, newest first. ${works.length} shown.</p>` +
+    "</div>" +
+    `<p class="orcid-status">${e(statusBits.join(" · "))} · <a href="https://orcid.org/${e(orcidId)}" target="_blank" rel="noopener noreferrer">View full ORCID record <span>→</span></a></p>` +
+    `<ol class="orcid-list">${itemsHtml}</ol>` +
+    "</section>"
+  );
+}
+
+function renderWriting(data) {
+  if (!Array.isArray(data)) return '<p class="component-error">Writing list expects a list.</p>';
+  const entries = data.filter((entry) => entry && typeof entry === "object");
+  entries.sort((a, b) => String(b.year || "").localeCompare(String(a.year || "")));
+  const items = entries.map((entry) => {
+    const title = e(entry.title || "");
+    const year = e(entry.year || "");
+    const description = entry.description ? mdHtml(entry.description) : "";
+    const url = entry.url || "";
+    const link = url ? `<a class="text-link" href="${e(url)}">Read more <span>→</span></a>` : "";
+    return `<li class="writing-item">
+  <div class="writing-meta">${year}</div>
+  <div><h3>${title}</h3>${description}${link}</div>
+</li>`;
+    });
+  return `<ol class="writing-list">${items.join("")}</ol>`;
+}
+
+function renderAudio(data) {
+  if (!Array.isArray(data)) return '<p class="component-error">Audio list expects a list.</p>';
+  const items = data
+    .filter((entry) => entry && typeof entry === "object")
+    .map((entry) => {
+      const title = e(entry.title || "");
+      const duration = e(entry.duration || "");
+      const credits = e(entry.credits || "");
+      const src = e(assetUrl(entry.src || "assets/audio/placeholder.wav"));
+      const transcript = entry.transcript ? mdHtml(entry.transcript) : "";
+      const details = transcript ? `<details><summary>Transcript</summary>${transcript}</details>` : "";
+      const creditsHtml = credits ? `<p class="audio-meta">${credits}</p>` : "";
+      return `<li class="audio-item">
+  <div class="audio-head"><h3>${title}</h3><span>${duration}</span></div>
+  <audio controls preload="none" src="${src}"></audio>
+  ${creditsHtml}
+  ${details}
+</li>`;
+    });
+  return `<ol class="audio-list">${items.join("")}</ol>`;
+}
+
+function renderGallery(data) {
+  if (!Array.isArray(data)) return '<p class="component-error">Gallery expects a list.</p>';
+  const items = data
+    .filter((entry) => entry && typeof entry === "object")
+    .map((entry) => {
+      const src = e(assetUrl(entry.src || ""));
+      const alt = e(entry.alt || "");
+      const caption = e(entry.caption || "");
+      const full = e(assetUrl(entry.full || entry.src || src));
+      return `<figure class="gallery-item">
+  <a class="gallery-link" href="${full}" data-full="${full}" data-caption="${caption}">
+    <img src="${src}" alt="${alt}" loading="lazy" width="800" height="600">
+  </a>
+  ${caption ? `<figcaption>${caption}</figcaption>` : ""}
+</figure>`;
+    });
+  return `<div class="gallery-grid">${items.join("")}</div>`;
+}
+
+function renderTechniques(data) {
+  if (!Array.isArray(data)) return '<p class="component-error">Technique list expects a list.</p>';
+  const items = data
+    .filter((entry) => entry && typeof entry === "object")
+    .map((entry) => {
+      const name = e(entry.name || "");
+      const description = entry.description ? mdHtml(entry.description) : "";
+      const tags = (entry.tags || []).filter(Boolean).map((tag) => `<span>${e(tag)}</span>`).join("");
+      const tagList = tags ? `<p class="tag-list">${tags}</p>` : "";
+      return `<li class="technique-item">
+  <div><h3>${name}</h3>${description}</div>
+  ${tagList}
+</li>`;
+    });
+  return `<ol class="technique-list">${items.join("")}</ol>`;
+}
+
+class Builder {
+  constructor(fm, sections, components) {
+    this.fm = fm;
+    this.sections = sections;
+    this.components = components;
+    this.baseUrl = `${String(fm.base_url || "https://the-pezman.github.io/").replace(/\/+$/, "")}/`;
+  }
+
+  async renderComponent(name, data) {
+    if (name === "timeline") return renderTimeline(data);
+    if (name === "featured") return renderFeatured(data);
+    if (name === "orcid") return renderOrcid(this.fm, data);
+    if (name === "writing") return renderWriting(data);
+    if (name === "audio") return renderAudio(data);
+    if (name === "gallery") return renderGallery(data);
+    if (name === "techniques") return renderTechniques(data);
+    return `<p class="component-error">Unsupported component: ${e(name)}</p>`;
+  }
+
+  async renderContent(content) {
+    const parts = content.split(/(<!--COMPONENT:\d+-->)/);
+    const output = [];
+    for (const part of parts) {
+      const match = part.match(/^<!--COMPONENT:(\d+)-->$/);
+      if (match) {
+        const index = Number(match[1]);
+        const [name, raw] = this.components[index];
+        output.push(await this.renderComponent(name, parseComponent(raw)));
+      } else {
+        output.push(marked.parse(part));
+      }
+    }
+    return output.join("\n");
+  }
+
+  renderIndex() {
+    const sections = this.fm.sections
+      .filter((section) => section.visible !== false && section.id !== "home")
+      .sort((a, b) => (a.order || 0) - (b.order || 0));
+    const cards = sections.map((section, index) => {
+      const icon = iconSvg(section.icon || "research");
+      return `<a class="index-card" href="${urlFor(section.id)}">
+  <div class="index-card-top">
+    <span class="index-num">${String(index + 1).padStart(2, "0")}</span>
+    <span class="index-icon" data-reveal>${icon}</span>
+  </div>
+  <h2>${e(section.title || "")}</h2>
+  <p>${e(section.description || "")}</p>
+  <span class="index-arrow" aria-hidden="true">→</span>
+</a>`;
+    });
+    return `<div class="index-grid">${cards.join("")}</div>`;
+  }
+
+  renderContact() {
+    const email = e(this.fm.contact_email || "");
+    const endpoint = process.env.FORMSPREE_ENDPOINT || this.fm.form_endpoint || "";
+    const form = endpoint
+      ? `<form class="contact-form" action="${e(endpoint)}" method="POST" data-email="${e(email)}">
+  <div class="form-row">
+    <label>Name <input type="text" name="name" autocomplete="name" required></label>
+    <label>Email <input type="email" name="email" autocomplete="email" required></label>
+  </div>
+  <label>Message <textarea name="message" rows="6" required></textarea></label>
+  <label class="consent"><input type="checkbox" name="consent" required> I consent to being contacted about this message.</label>
+  <button class="btn btn-primary" type="submit">Send message</button>
+  <p class="form-status" role="status" aria-live="polite"></p>
+</form>`
+      : '<div class="contact-notice"><p>The form endpoint is not configured yet. You can email me directly.</p></div>';
+    return `<div class="contact-inner">
+  <div class="contact-copy"><p class="eyebrow">Contact</p><h2>Get in touch</h2><p>For collaborations, press, speaking, or project inquiries, send a message or email me directly.</p></div>
+  <div class="contact-form-wrap">
+    ${form}
+    <p class="mailto-fallback">Prefer email? <a href="mailto:${email}">${email}</a></p>
+  </div>
+</div>`;
+  }
+
+  renderHeader(activeId, sections) {
+    const nav = sections
+      .map(
+        (section) =>
+          `<a class="nav-link${section.id === activeId ? " is-active" : ""}" href="${urlFor(section.id)}">${e(section.title || "")}</a>`
+      )
+      .join("");
+    return `<header class="site-header">
+  <div class="header-inner">
+    <a class="wordmark" href="/">${e(this.fm.name || "[Your Name]")}</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav class="nav" id="primary-nav" aria-label="Primary">${nav}</nav>
+  </div>
+</header>`;
+  }
+
+  renderFooter() {
+    const name = e(this.fm.name || "[Your Name]");
+    const email = e(this.fm.contact_email || "");
+    const linkedin = e(this.fm.linkedin_url || "");
+    const orcid = e(this.fm.orcid || "");
+    const linkedinLink = linkedin
+      ? `<a href="${linkedin}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">${linkedinIcon()}</a>`
+      : "";
+    const orcidLink = orcid
+      ? `<a href="https://orcid.org/${orcid}" target="_blank" rel="noopener noreferrer">ORCID</a>`
+      : "";
+    return `<footer class="site-footer">
+  <div class="footer-brand">© ${new Date().getFullYear()} ${name}</div>
+  <div class="footer-links"><a href="mailto:${email}">${email}</a>${linkedinLink}${orcidLink}</div>
+  <p class="footer-note">Static site · built from one markdown file</p>
+</footer>`;
+  }
+
+  renderPage({ title, description, activeId, mainHtml, canonical = null, bodyClass = "" }) {
+    const sections = this.fm.sections.filter((section) => section.visible !== false);
+    const css = this.fm.css || "";
+    const endpoint = process.env.FORMSPREE_ENDPOINT || this.fm.form_endpoint || "";
+    const js = JS_TEMPLATE.replace("__ENDPOINT__", JSON.stringify(endpoint));
+    const canonicalTag = canonical ? `<link rel="canonical" href="${e(canonical)}">` : "";
+    return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${e(title)}</title>
+<meta name="description" content="${e(description)}">
+${canonicalTag}
+${css}
+</head>
+<body class="${e(bodyClass)}">
+${this.renderHeader(activeId, sections)}
+<main>${mainHtml}</main>
+${this.renderFooter()}
+<script>${js}</script>
+</body>
+</html>`;
+  }
+
+  async renderHome(contentHtml) {
+    const hero = `<section class="home-hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Research · Writing · Performance · Making</p>
+    <h1>${e(this.fm.tagline || "Research, performance, and making.")}</h1>
+    <p class="lede">${e(this.fm.intro || "")}</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="research-writing/">Explore my research <span>→</span></a>
+      <a class="btn btn-ghost" href="#contact">Get in touch</a>
+    </div>
+    <dl class="meta">
+      <div><dt>ORCID</dt><dd><a class="text-link" href="https://orcid.org/${e(this.fm.orcid || "")}" target="_blank" rel="noopener noreferrer">${e(this.fm.orcid || "")}</a></dd></div>
+      <div><dt>Based in</dt><dd>${e(this.fm.location || "")}</dd></div>
+      <div><dt>Currently</dt><dd>${e(this.fm.currently || "")}</dd></div>
+    </dl>
+  </div>
+  <figure class="portrait">
+    <img src="${e(assetUrl(this.fm.portrait || "assets/images/portrait.svg"))}" alt="Portrait placeholder" width="800" height="1000">
+    <figcaption>Portrait — replace with a photograph</figcaption>
+  </figure>
+</section>`;
+    const accomplishments = `<section class="section">
+  <div class="section-heading">
+    <div><p class="eyebrow">Selected</p><h2>Recent professional accomplishments</h2></div>
+    <p class="section-note">Selected roles, projects, and outcomes, newest first.</p>
+  </div>
+  ${contentHtml || '<p class="placeholder">No accomplishments yet.</p>'}
+</section>`;
+    const index = `<section class="section">
+  <div class="section-heading">
+    <div><p class="eyebrow">Index</p><h2>What I work on</h2></div>
+    <p class="section-note">Six pages, one icon each. Icons reveal as you scroll.</p>
+  </div>
+  ${this.renderIndex()}
+</section>`;
+    return this.renderPage({
+      title: this.fm.title || "[Your Name]",
+      description: this.fm.description || "",
+      activeId: "home",
+      mainHtml: hero + accomplishments + index + this.renderContact(),
+      canonical: this.baseUrl,
+    });
+  }
+
+  async renderSectionPage(section, contentHtml) {
+    const sectionId = section.id;
+    const metadata = this.fm.sections.find((item) => item.id === sectionId) || {};
+    const title = metadata.title || section.title || sectionId;
+    const description = metadata.description || "";
+    const hero = `<header class="page-hero">
+  <div class="page-hero-icon" data-reveal>${iconSvg(metadata.icon || "research")}</div>
+  <div><p class="eyebrow">Section</p><h1>${e(title)}</h1><p>${e(description)}</p></div>
+</header>`;
+    const content = `<div class="page-content">${contentHtml || '<p class="placeholder">No content yet.</p>'}</div>`;
+    return this.renderPage({
+      title: `${title} — ${this.fm.name || "[Your Name]"}`,
+      description: description || title,
+      activeId: sectionId,
+      mainHtml: hero + content,
+      canonical: `${this.baseUrl}${sectionId}/`,
+    });
+  }
+
+  render404() {
+    const main =
+      '<div class="not-found"><h1>404</h1><p>That page could not be found.</p><p><a class="btn btn-primary" href="/">Back home</a></p></div>';
+    return this.renderPage({
+      title: "Page not found",
+      description: "The page you requested could not be found.",
+      activeId: "home",
+      mainHtml: main,
+      bodyClass: "error-page",
+    });
+  }
+}
+
+const JS_TEMPLATE = `
+(function () {
+  const menuToggle = document.querySelector('.menu-toggle');
+  const nav = document.getElementById('primary-nav');
+  if (menuToggle && nav) {
+    const setOpen = (open) => {
+      menuToggle.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('is-open', open);
+    };
+    menuToggle.addEventListener('click', () => {
+      setOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
+    });
+    nav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+        setOpen(false);
+        menuToggle.focus();
+      }
+    });
+  }
+
+  const revealItems = document.querySelectorAll('[data-reveal]');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealItems.forEach((item) => item.classList.add('is-in'));
+  } else {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.35, rootMargin: '0px 0px -8% 0px' });
+    revealItems.forEach((item) => observer.observe(item));
+  }
+
+  const lightbox = document.createElement('div');
+  lightbox.className = 'lightbox';
+  lightbox.setAttribute('role', 'dialog');
+  lightbox.setAttribute('aria-modal', 'true');
+  lightbox.innerHTML = '<button class="lightbox-close" type="button" aria-label="Close image">×</button><figure><img><figcaption></figcaption></figure>';
+  document.body.appendChild(lightbox);
+  const lightboxImage = lightbox.querySelector('img');
+  const lightboxCaption = lightbox.querySelector('figcaption');
+  const closeLightbox = () => {
+    lightbox.classList.remove('is-open');
+    document.body.classList.remove('lightbox-open');
+  };
+  document.querySelectorAll('.gallery-link').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      lightboxImage.src = link.dataset.full;
+      lightboxImage.alt = link.dataset.caption || '';
+      lightboxCaption.textContent = link.dataset.caption || '';
+      lightbox.classList.add('is-open');
+      document.body.classList.add('lightbox-open');
+      lightbox.querySelector('.lightbox-close').focus();
+    });
+  });
+  lightbox.addEventListener('click', (event) => {
+    if (event.target === lightbox || event.target.classList.contains('lightbox-close')) closeLightbox();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && lightbox.classList.contains('is-open')) closeLightbox();
+  });
+
+  const form = document.querySelector('.contact-form');
+  const status = document.querySelector('.form-status');
+  const endpoint = __ENDPOINT__;
+  if (form && status && endpoint) {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      status.textContent = 'Sending…';
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' }
+        });
+        if (!response.ok) throw new Error('Form submission failed');
+        form.reset();
+        status.textContent = 'Thank you — your message has been sent.';
+      } catch (error) {
+        status.textContent = 'Something went wrong. Please try again or email me directly.';
+      }
+    });
+  }
+})();
+`;
+
+function copyAssets() {
+  if (!fs.existsSync(ASSETS_DIR)) return;
+  fs.cpSync(ASSETS_DIR, path.join(OUT_DIR, "assets"), { recursive: true });
+}
+
+function ensurePlaceholderAudio() {
+  const file = path.join(OUT_DIR, "assets", "audio", "placeholder.wav");
+  if (fs.existsSync(file)) return;
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  const sampleRate = 44100;
+  const channels = 1;
+  const bits = 16;
+  const seconds = 1;
+  const dataSize = sampleRate * channels * (bits / 8) * seconds;
+  const buffer = Buffer.alloc(44 + dataSize);
+  buffer.write("RIFF", 0);
+  buffer.writeUInt32LE(36 + dataSize, 4);
+  buffer.write("WAVE", 8);
+  buffer.write("fmt ", 12);
+  buffer.writeUInt32LE(16, 16);
+  buffer.writeUInt16LE(1, 20);
+  buffer.writeUInt16LE(channels, 22);
+  buffer.writeUInt32LE(sampleRate, 24);
+  buffer.writeUInt32LE(sampleRate * channels * (bits / 8), 28);
+  buffer.writeUInt16LE((channels * bits) / 8, 32);
+  buffer.writeUInt16LE(bits, 34);
+  buffer.write("data", 36);
+  buffer.writeUInt32LE(dataSize, 40);
+  fs.writeFileSync(file, buffer);
+}
+
+async function main() {
+  const { frontmatter, body } = readSite();
+  const { body: bodyWithoutComponents, components } = extractComponents(body);
+  const sections = parseSections(bodyWithoutComponents);
+  const builder = new Builder(frontmatter, sections, components);
+
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+  copyAssets();
+  ensurePlaceholderAudio();
+
+  const homeContent = sections.home?.content || "";
+  const homeHtml = await builder.renderContent(homeContent);
+  fs.writeFileSync(path.join(OUT_DIR, "index.html"), await builder.renderHome(homeHtml), "utf8");
+
+  let pageCount = 1;
+  for (const section of frontmatter.sections) {
+    if (section.visible === false || section.id === "home") continue;
+    const sectionData = sections[section.id] || { title: section.title || section.id, content: "" };
+    const contentHtml = await builder.renderContent(sectionData.content || "");
+    const destination = path.join(OUT_DIR, section.id, "index.html");
+    fs.mkdirSync(path.dirname(destination), { recursive: true });
+    fs.writeFileSync(destination, await builder.renderSectionPage(section, contentHtml), "utf8");
+    pageCount += 1;
+  }
+
+  fs.writeFileSync(path.join(OUT_DIR, "404.html"), builder.render404(), "utf8");
+  console.log(`Built ${pageCount} pages plus 404 into _site`);
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});
