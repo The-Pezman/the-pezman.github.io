@@ -378,7 +378,7 @@ async function renderOrcid(fm, data) {
       meta,
       link,
       html: `<li class="orcid-item">
-  <div class="orcid-meta">${e(meta)}<span>${e(work.year)}</span></div>
+  <div class="orcid-meta">${meta}<span>${e(work.year)}</span></div>
   <div><h3>${e(work.title)}</h3>${link}</div>
 </li>`,
     });
@@ -394,7 +394,7 @@ async function renderOrcid(fm, data) {
       meta,
       link,
       html: `<li class="orcid-item">
-  <div class="orcid-meta">${e(meta)}<span>${e(review.year)}</span></div>
+  <div class="orcid-meta">${meta}<span>${e(review.year)}</span></div>
   <div><h3>${e(review.title)}</h3>${link}</div>
 </li>`,
     });
