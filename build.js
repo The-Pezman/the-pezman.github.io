@@ -313,8 +313,8 @@ function renderTimeline(data) {
     .filter((entry) => entry && typeof entry === "object")
     .map((entry) => {
       const title = e(entry.title || entry.role || "");
-      const org = e(entry.org || entry.event || "");
-      const location = e(entry.location || "");
+      const org = entry.org || entry.event || "";
+      const location = entry.location || "";
       const meta = [org, location].filter(Boolean).join(" · ");
       const description = entry.description ? mdHtml(entry.description) : "";
       const url = entry.url || "";
