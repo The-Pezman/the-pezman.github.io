@@ -554,7 +554,7 @@
       font-weight:500;
     }
     .entry-head h3{
-      flex:1;
+      flex: 0 0 auto;
       min-width:0;
       text-align:left;
       overflow-wrap:anywhere;
@@ -567,6 +567,15 @@
     }
     .entry-head h3 a:hover{
       text-decoration:underline;
+    }
+    .entry-head-center{
+      flex:1;
+      min-width:0;
+      display:flex;
+      justify-content:center;
+    }
+    .entry-head .video-embed{
+      max-width:420px;
     }
     .entry-date,
     .audio-duration,
@@ -581,9 +590,7 @@
       flex-shrink:0;
     }
     .entry-head .video-embed{
-      flex-shrink:0;
       max-width:420px;
-      margin:8px 8px 8px 8px;
     }
     .entry-meta,
     .audio-meta{
