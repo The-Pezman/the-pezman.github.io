@@ -788,15 +788,6 @@ ${footerHtml}
   <div class="hero-copy">
     <h1>${e(this.fm.tagline || "Research, performance, and making.")}</h1>
     <p class="lede">${e(this.fm.intro || "")}</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="research-writing/">Explore my research <span>→</span></a>
-      <a class="btn btn-ghost" href="#contact">Get in touch</a>
-    </div>
-    <dl class="meta">
-      <div><dt>ORCID</dt><dd><a class="text-link" href="https://orcid.org/${e(this.fm.orcid || "")}" target="_blank" rel="noopener noreferrer">${e(this.fm.orcid || "")}</a></dd></div>
-      <div><dt>Based in</dt><dd>${e(this.fm.location || "")}</dd></div>
-      <div><dt>Currently</dt><dd>${e(this.fm.currently || "")}</dd></div>
-    </dl>
   </div>
   <figure class="portrait">
     <img src="${e(assetUrl(this.fm.portrait || "assets/images/portrait.svg"))}" alt="Portrait" width="800" height="1000">
@@ -809,18 +800,11 @@ ${footerHtml}
   </div>
   ${contentHtml || '<p class="placeholder">No accomplishments yet.</p>'}
 </section>`;
-    const index = `<section class="section">
-  <div class="section-heading">
-    <div><h2>What I work on</h2></div>
-    <p class="section-note">Six pages, one icon each. Icons reveal as you scroll.</p>
-  </div>
-  ${this.renderIndex()}
-</section>`;
     return this.renderPage({
       title: this.fm.title || "[Your Name]",
       description: this.fm.description || "",
       activeId: "home",
-      mainHtml: hero + accomplishments + index,
+      mainHtml: hero + accomplishments,
       canonical: this.baseUrl,
     });
   }
