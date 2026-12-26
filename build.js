@@ -610,13 +610,17 @@ function renderTechniques(data) {
       const name = e(entry.name || "");
       const description = entry.description ? mdHtml(entry.description) : "";
       const tags = (entry.tags || []).filter(Boolean).map((tag) => `<span>${e(tag)}</span>`).join("");
-      const tagList = tags ? `<p class="tag-list">${tags}</p>` : "";
-      return `<li class="technique-item">
-  <div><h3>${name}</h3>${description}</div>
+      const tagList = tags ? `<p class="entry-meta">${tags}</p>` : "";
+      const descriptionHtml = description ? `<div class="entry-desc">${description}</div>` : "";
+      return `<li class="entry-item">
+  <div class="entry-head">
+    <h3>${name}</h3>
+  </div>
   ${tagList}
+  ${descriptionHtml}
 </li>`;
     });
-  return `<ol class="technique-list">${items.join("")}</ol>`;
+  return `<ol class="entry-list">${items.join("")}</ol>`;
 }
 
 function faviconLink(href, label, favicon, fallback) {
