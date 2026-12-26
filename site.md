@@ -196,9 +196,9 @@ I have given several talks on various topics within my profession, including sci
 ### Testimonials
 
 ::: testimonials
-- quote: "[Testimonial placeholder]"
-  author: "[Name]"
-  role: "[Role, organization]"
+- quote: "I had the privilege of observing Jeremy develop his TEDxHerndon talk from concept to execution. His extraordinary level of preparation and intellectual rigor stood out immediately. He brings a rare, infectious passion for educating others on the methodologies of futures studies. He has a unique ability to translate complex forecasting concepts into practical, accessible tools for everyone navigating uncertainty. Anyone looking to think more critically about what lies ahead would benefit immensely from his clarity, depth, and genuine enthusiasm as a speaker and thought leader."
+  author: "Joseph Plummer"
+  role: "Director, TEDx Herndon"
 :::
 
 <!-- id: voice-acting -->
