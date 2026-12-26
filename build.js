@@ -330,9 +330,9 @@ function renderTimeline(data) {
       return `<li class="entry-item">
   <div class="entry-head">
     <h3>${titleHtml}</h3>
+    ${video}
     ${entry.year ? `<span class="entry-date">${e(entry.year)}</span>` : ""}
   </div>
-  ${video}
   ${meta ? `<p class="entry-meta">${e(meta)}</p>` : ""}
   ${description ? `<div class="entry-desc">${description}</div>` : ""}
 </li>`;
