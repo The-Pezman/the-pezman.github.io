@@ -560,7 +560,6 @@
       min-width:0;
       overflow-wrap:anywhere;
       hyphens:auto;
-      font-size:clamp(1.5rem,2.5vw,2rem);
     }
     .entry-head h3 a{
       color:var(--ink);
@@ -590,10 +589,6 @@
     .entry-date{
       grid-column:3;
       justify-self:end;
-    }
-    .entry-head .video-embed{
-      width: 100%;
-      max-width:520px;
     }
     .entry-meta,
     .audio-meta{
