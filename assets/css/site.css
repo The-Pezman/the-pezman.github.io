@@ -656,8 +656,8 @@
     }
     .audio-head audio{
       justify-self:center;
-      width:100%;
-      max-width:960px;
+      width:400px;
+      max-width:100%;
     }
     .video-list{
       list-style:none;
