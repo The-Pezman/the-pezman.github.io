@@ -540,7 +540,6 @@
     }
     .entry-head{
       display:flex;
-      flex-wrap:wrap;
       align-items:baseline;
       gap:8px;
       margin-bottom:8px;
@@ -579,10 +578,6 @@
     .entry-date{
       margin-left:auto;
       flex-shrink:0;
-    }
-    .entry-head .video-embed{
-      flex-basis:100%;
-      margin-top:8px;
     }
     .entry-meta,
     .audio-meta{
@@ -674,7 +669,7 @@
       border:1px solid var(--ink);
       background:var(--paper-2);
       max-width:840px;
-      margin-inline:auto;
+      margin:8px auto 0;
       width:100%;
     }
     .video-embed iframe{
