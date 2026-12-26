@@ -126,6 +126,8 @@ max: 12
 <!-- id: tutoring -->
 ## Tutoring
 
+I have tutored students in various subjects for over a decade. My greatest strength is in quantitative fields up to mid-college level, data anlysis and expository writing.
+
 ::: subjects
 - subject: "Elementary Mathematics through Calculus II"
   years: 20
@@ -155,17 +157,34 @@ max: 12
 I have given several talks on various topics within my profession, including science policy, futurism and Net Neutrality. I was also one of the speakers for my college graduating class.
 
 ::: timeline
-- title: "[Talk title placeholder]"
-  event: "[Event or organization]"
-  location: "[City, Country]"
+- title: "Ensuring social impact at every stage of technology research & development"
+  event: "Civic Science Media Lab"
   year: 2026
-  video: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-  description: "Optional note about the talk."
-- title: "[Talk title placeholder]"
-  event: "[Event or organization]"
-  location: "[City, Country]"
-  year: 2025
-  description: "Another talk."
+  video: "https://youtu.be/kzyHa0wcSYI"
+  description: "A brief overview of my paper on how to improve the social impact of science"
+- title: "Proposal for Data Valuation"
+  event: "Science Ethics & Policy Symposium"
+  year: 2022
+  video: "https://youtu.be/GrjRwM1d9IA"
+  description: "A brief proposal for how we can assign an economic value to data"
+- title: "How to Predict the Future(s)"
+  event: "TEDx Herndon"
+  location: "Herndon, VA"
+  year: 2017
+  video: "https://youtu.be/Yhlcj9rS_34"
+  description: "My talk on the field of futurism and how people can apply it to their work and personal lives"
+- title: "What is a 'Neutral Network' Anyway? An Exploration of Net Neutrality"
+  event: "Hackers on Planet Earth"
+  location: "New York, NY"
+  year: 2016
+  video: "https://youtu.be/g6n4nK4qMDY"
+  description: "I moderated a panel of different Internet stakeholders discussing the implications and importance of Net Neutrality"
+- title: "We Are Ready"
+  event: "Dickinson College Baccalaureate"
+  location: "Carlisle, PA"
+  year: 2009
+  video: "https://youtu.be/53bgOQ4tEsU"
+  description: "A speech I gave to my graduating class inciting us for our next steps and encouraging us to look fondly back on where we came from"
 :::
 
 <!-- id: voice-acting -->
