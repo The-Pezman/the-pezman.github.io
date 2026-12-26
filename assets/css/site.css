@@ -570,8 +570,9 @@
       text-decoration:underline;
     }
     .entry-head-center{
-      flex:0 0 auto;
+      flex: 0 0 auto;
       min-width:0;
+      width: 420px;
       display:flex;
       justify-content:center;
     }
