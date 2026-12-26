@@ -572,12 +572,12 @@
     .entry-head-center{
       grid-column:2;
       justify-self:center;
-      width:420px;
+      width:520px;
       max-width:100%;
     }
     .entry-head .video-embed{
       width: 100%;
-      max-width:420px;
+      max-width:520px;
     }
     .entry-date,
     .audio-duration,
@@ -593,7 +593,7 @@
     }
     .entry-head .video-embed{
       width: 100%;
-      max-width:420px;
+      max-width:520px;
     }
     .entry-meta,
     .audio-meta{
