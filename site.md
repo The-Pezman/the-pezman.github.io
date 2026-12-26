@@ -55,7 +55,7 @@ sections:
     title: "Art & Music"
     icon: music
     order: 6
-    visible: false
+    visible: true
     description: "Visual work, recordings, and the spaces between them."
   - id: modeling
     title: Modeling
@@ -147,9 +147,9 @@ I have tutored students in various subjects for over a decade. My greatest stren
 ### Testimonials
 
 ::: testimonials
-- quote: "[Testimonial placeholder]"
-  author: "[Name]"
-  role: "[Role, organization]"
+- quote: "Jeremy was a stellar tutor, he was patient, and came up with creative strategies to teach my son math. He was always on time and prepared. I would highly recommend him for anyone with children that need math tutoring."
+  author: "Justin Baxter"
+  role: "Father of 4"
 :::
 
 <!-- id: public-speaking -->
