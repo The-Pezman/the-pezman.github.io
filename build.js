@@ -763,6 +763,7 @@ class Builder {
     const endpoint = process.env.FORMSPREE_ENDPOINT || this.fm.form_endpoint || "";
     const js = JS_TEMPLATE.replace("__ENDPOINT__", JSON.stringify(endpoint));
     const canonicalTag = canonical ? `<link rel="canonical" href="${e(canonical)}">` : "";
+    const favicon = this.fm.favicon ? `<link rel="icon" href="${e(assetUrl(this.fm.favicon))}">` : "";
     const footerHtml = await this.renderFooter();
     return `<!doctype html>
 <html lang="en">
@@ -772,6 +773,7 @@ class Builder {
 <title>${e(title)}</title>
 <meta name="description" content="${e(description)}">
 ${canonicalTag}
+${favicon}
 ${css}
 </head>
 <body class="${e(bodyClass)}">
