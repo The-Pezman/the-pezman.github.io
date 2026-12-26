@@ -785,13 +785,15 @@ ${footerHtml}
 
   async renderHome(contentHtml) {
     const hero = `<section class="home-hero">
-  <div class="hero-copy">
-    <h1>${e(this.fm.tagline || "Research, performance, and making.")}</h1>
-    <p class="lede">${e(this.fm.intro || "")}</p>
+  <h1>${e(this.fm.tagline || "Research, performance, and making.")}</h1>
+  <div class="hero-body">
+    <div class="hero-copy">
+      <p class="lede">${e(this.fm.intro || "")}</p>
+    </div>
+    <figure class="portrait">
+      <img src="${e(assetUrl(this.fm.portrait || "assets/images/portrait.svg"))}" alt="Portrait" width="800" height="1000">
+    </figure>
   </div>
-  <figure class="portrait">
-    <img src="${e(assetUrl(this.fm.portrait || "assets/images/portrait.svg"))}" alt="Portrait" width="800" height="1000">
-  </figure>
 </section>`;
     const accomplishments = `<section class="section">
   <div class="section-heading">
