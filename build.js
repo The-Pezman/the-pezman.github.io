@@ -705,7 +705,7 @@ class Builder {
 </form>`
       : '<div class="contact-notice"><p>The contact form is temporarily unavailable. Please try again later.</p></div>';
     return `<div class="contact-inner">
-  <div class="contact-copy"><h2>Get in touch</h2><p>For collaborations, press, speaking, or project inquiries, send a message.</p></div>
+  <div class="contact-copy"><h2>Get in touch</h2><p>Please send me an email through this form.</p></div>
   <div class="contact-form-wrap">
     ${form}
   </div>

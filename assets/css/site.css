@@ -796,10 +796,10 @@
       margin-inline:auto;
       display:flex;
       flex-wrap:wrap;
-      gap:4px 32px;
+      gap:2px 32px;
       align-items:flex-start;
       justify-content:space-between;
-      padding:4px 20px 48px;
+      padding:2px 20px 48px;
       border-top:1px solid var(--line);
     }
     .footer-brand{
@@ -839,8 +839,9 @@
       display:grid;
       grid-template-columns:minmax(0,260px) minmax(0,560px);
       gap:16px;
-      align-items:start;
+      align-items:center;
       justify-content:center;
+      padding-top:clamp(24px,3.5vw,44px);
     }
     .footer-contact .contact-copy{text-align:left}
     .footer-contact .contact-copy h2{font-size:clamp(1.35rem,2.6vw,1.85rem);margin:0 0 4px}
