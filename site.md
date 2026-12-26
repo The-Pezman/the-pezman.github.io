@@ -163,7 +163,7 @@ I have given several talks on various topics within my profession, including sci
   video: "https://youtu.be/kzyHa0wcSYI"
   description: "A brief overview of my paper on how to improve the social impact of science"
 - title: "Proposal for Data Valuation"
-  event: "Science Ethics & Policy Symposium"
+  event: "Science Ethics '&' Policy Symposium"
   year: 2022
   video: "https://youtu.be/GrjRwM1d9IA"
   description: "A brief proposal for how we can assign an economic value to data"
