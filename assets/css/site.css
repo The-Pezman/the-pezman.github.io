@@ -137,7 +137,7 @@
     }
     .hero-body{
       display:grid;
-      grid-template-columns:1fr minmax(280px,420px);
+      grid-template-columns:1fr minmax(280px,560px);
       gap:clamp(36px,6vw,80px);
       align-items:center;
     }
@@ -145,6 +145,7 @@
     .hero-copy .eyebrow{margin-bottom:18px}
     .home-hero h1{
       width:100%;
+      text-align:center;
       margin:0 0 24px;
       font-size:clamp(3rem,7vw,6rem);
       line-height:.9;
@@ -157,7 +158,7 @@
     }
     .lede{
       max-width:54ch;
-      margin:0 0 32px;
+      margin:0 clamp(24px,4vw,48px) 48px 0;
       font-size:clamp(1.1rem,1.4vw,1.3rem);
       line-height:1.5;
       color:var(--body);
@@ -202,7 +203,7 @@
     .meta dd{margin:0;font-size:.95rem}
     .portrait{
       margin:0;
-      width:min(100%,390px);
+      width:min(100%,520px);
     }
     .portrait img{
       width:100%;
