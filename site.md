@@ -1,15 +1,15 @@
 ---
 name: "Jeremy Pesner"
-title: "Jeremy Pesner — Technology Policy, Research and Other Things"
-description: "A personal site about Jeremy Pesner, and his various professional and personal pursuits."
+title: "Jeremy Pesner — Technology Policy, Research and Other Work"
+description: "A personal site about Jeremy Pesner, and his various professional and personal pursuits"
 linkedin_url: "https://linkedin.com/in/jeremypesner"
 linkedin_favicon: "assets/images/linkedin-favicon.png"
-onair_url: "https://onair.cc/jeremy-pesner"
+onair_url: "https://people.onair.cc/jeremy-pesner"
 onair_favicon: "assets/images/onair-favicon.png"
+orcid: "0000-0002-9667-9251"
 orcid_favicon: "assets/images/orcid-favicon.png"
 favicon: "assets/images/pez.png"
 form_endpoint: ""
-orcid: "0000-0002-9667-9251"
 tagline: "I research and develop clear plans for technology policy and governance needs"
 intro: "Jeremy Pesner is a policy analyst, researcher and public speaker with a focus on policy issues of artificial intelligence, information technology, telecommunications, innovation and futurism. He is passionate about this work because it allows him to apply an equity lens to the single most revolutionary force of the past two decades, which enables everyone to enjoy the benefits and abilities that these new technology bring. Jeremy is committed to help set the rules and regulations for the major technology decisions we all will face."
 location: "Washington, DC"
@@ -55,7 +55,7 @@ sections:
     title: "Art & Music"
     icon: music
     order: 6
-    visible: true
+    visible: false
     description: "Visual work, recordings, and the spaces between them."
   - id: modeling
     title: Modeling
