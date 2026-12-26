@@ -193,6 +193,14 @@ I have given several talks on various topics within my profession, including sci
   description: "A speech I gave to my graduating class inciting us for our next steps and encouraging us to look fondly back on where we came from"
 :::
 
+### Testimonials
+
+::: testimonials
+- quote: "[Testimonial placeholder]"
+  author: "[Name]"
+  role: "[Role, organization]"
+:::
+
 <!-- id: voice-acting -->
 ## Voice Acting
 
