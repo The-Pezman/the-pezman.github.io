@@ -104,19 +104,19 @@ max: 12
 - title: "The best and most beneficial changes in digital life that are likely by 2035 - Pew Research Center"
   url: "https://www.pewresearch.org/internet/2023/06/21/themes-the-best-and-most-beneficial-changes-in-digital-life-that-are-likely-by-2035"
   year: 2023
-  description: "I was asked to envision the most optimisitic and best technology-driven innovations and changes we could predict for 2035."
+  description: "I was asked to envision the most optimisitic and best technology-driven innovations and changes we could predict for 2035"
 - title: "The most harmful or menacing changes in digital life that are likely by 2035 - Pew Research Center"
   url: "https://www.pewresearch.org/internet/2023/06/21/themes-the-most-harmful-or-menacing-changes-in-digital-life-that-are-likely-by-2035"
   year: 2023
-  description: "I was asked to envision the most pessimistic and worst technology-driven innovations and changes we could predict for 2035."
+  description: "I was asked to envision the most pessimistic and worst technology-driven innovations and changes we could predict for 2035"
 - title: "Artificial Intelligence Policy and the European Union - Bipartisan Policy Center"
   url: "https://bipartisanpolicy.org/wp-content/uploads/2022/08/AI-Policy-and-EU-Final-Paper.pdf"
   year: 2022
-  description: "A report I wrote contrasting how the US and EU approach the governance and regulation of AI.."
+  description: "A report I wrote contrasting how the US and EU approach the governance and regulation of AI"
 - title: "Selected Readings on AI for Development - The GovLab"
   url: "https://thelivinglib.org/selected-readings-on-ai-for-development"
   year: 2020
-  description: "A brief research project I undertook to understand the state of knowledge about AI's role in international development."
+  description: "A brief research project I undertook to understand the state of knowledge about AI's role in international development"
 - title: "Stealth Mode Nation: The 450 Israeli Startups You Haven’t Heard About - Haaretz"
   url: "https://www.haaretz.com/israel-news/business/2018-07-02/ty-article/the-450-israeli-startups-you-havent-heard-about/0000017f-db5f-d856-a37f-ffdfa83f0000"
   year: 2017
@@ -157,7 +157,7 @@ I have tutored students in various subjects for over a decade. My greatest stren
 I have given several talks on various topics within my profession, including science policy, futurism and Net Neutrality. I was also one of the speakers for my college graduating class.
 
 ::: timeline
-- title: "Ensuring social impact at every stage of technology research & development"
+- title: "Ensuring Social Impact at Every Stage of Technology Research & Development"
   event: "Civic Science Media Lab"
   year: 2026
   video: "https://youtu.be/kzyHa0wcSYI"
@@ -179,6 +179,12 @@ I have given several talks on various topics within my profession, including sci
   year: 2016
   video: "https://youtu.be/g6n4nK4qMDY"
   description: "I moderated a panel of different Internet stakeholders discussing the implications and importance of Net Neutrality"
+- title: "reACTor: Mobile News Meets Mobile Gaming"
+  event: "TEDx Fulbright"
+  location: "Washington, DC"
+  year: 2014
+  video: "https://youtu.be/ZC4xTk29gVM"
+  description: "With my friend Josephine Dorado, we pitched a mobile app to inspire users to take real-world action"
 - title: "We Are Ready"
   event: "Dickinson College Baccalaureate"
   location: "Carlisle, PA"
