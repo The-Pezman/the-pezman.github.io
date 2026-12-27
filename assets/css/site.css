@@ -26,7 +26,7 @@
     }
     img{max-width:100%;height:auto;display:block}
     a{color:inherit}
-    a:hover{color:var(--accent)}
+    a:hover{color:var(--muted)}
     ::selection{background:var(--accent);color:var(--paper)}
     :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
     .wrap{width:min(100% - 40px,var(--wrap));margin-inline:auto}
@@ -48,7 +48,7 @@
       letter-spacing:.1em;
       text-transform:uppercase;
     }
-    .text-link:hover{border-bottom-color:currentColor;color:var(--accent)}
+    .text-link:hover{border-bottom-color:currentColor;color:var(--muted)}
     .site-header{
       position:sticky;
       top:0;
@@ -116,7 +116,7 @@
       white-space:nowrap;
       position:relative;
     }
-    .nav-link:hover{color:var(--ink)}
+    .nav-link:hover{color:var(--muted)}
     .nav-link.is-active{color:var(--ink)}
     .nav-link.is-active::after{
       content:"";
@@ -851,7 +851,7 @@
       text-align:center;
     }
     .footer-note a{color:var(--ink);text-decoration:none}
-    .footer-note a:hover{color:var(--accent)}
+    .footer-note a:hover{color:var(--muted)}
     .footer-contact{
       margin-top:0;
       text-align:center;
@@ -958,7 +958,8 @@
       .featured-talk{grid-template-columns:1fr}
       .contact-inner{grid-template-columns:1fr}
       .gallery-grid{grid-template-columns:1fr}
-      .entry-head{grid-template-columns:1fr}
+      .entry-head{display:grid;grid-template-columns:1fr}
+      .entry-head:has(.entry-head-center){grid-template-columns:1fr}
       .entry-head-title{grid-column:auto}
       .entry-head-center{grid-column:auto}
       .entry-date{grid-column:auto}
