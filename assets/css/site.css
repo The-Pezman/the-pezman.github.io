@@ -544,10 +544,9 @@
       border-bottom:1px solid var(--line);
     }
     .entry-head{
-      display:flex;
-      flex-wrap:wrap;
+      display:grid;
+      grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
       align-items:center;
-      justify-content:center;
       gap:12px;
       margin-bottom:8px;
       min-width:0;
@@ -560,7 +559,9 @@
       font-weight:500;
     }
     .entry-head-title{
-      flex:0 1 40%;
+      grid-column:1;
+      justify-self:start;
+      text-align:left;
       min-width:0;
     }
     .entry-head-title h3{
@@ -575,6 +576,7 @@
       text-decoration:underline;
     }
     .entry-head-center{
+      grid-column:2;
       justify-self:center;
       width:520px;
       max-width:100%;
@@ -592,6 +594,7 @@
       white-space:nowrap;
     }
     .entry-date{
+      grid-column:3;
       justify-self:end;
     }
     .entry-meta,
