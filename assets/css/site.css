@@ -563,7 +563,7 @@
     .entry-head h3,
     .audio-head h3{
       margin:0;
-      font-size:clamp(1.2rem,2vw,1.6rem);
+      font-size:clamp(1.4rem,2.2vw,1.9rem);
       line-height:1.15;
       font-weight:500;
     }
