@@ -544,10 +544,11 @@
       border-bottom:1px solid var(--line);
     }
     .entry-head{
-      display:grid;
-      grid-template-columns:minmax(0,3fr) minmax(0,1fr) auto;
+      display:flex;
+      flex-wrap:wrap;
       align-items:center;
-      gap:8px;
+      justify-content:center;
+      gap:12px;
       margin-bottom:8px;
       min-width:0;
     }
@@ -559,9 +560,7 @@
       font-weight:500;
     }
     .entry-head h3{
-      grid-column:1;
-      justify-self:start;
-      text-align:left;
+      flex:1 1 auto;
       min-width:0;
       overflow-wrap:anywhere;
       hyphens:auto;
@@ -574,7 +573,6 @@
       text-decoration:underline;
     }
     .entry-head-center{
-      grid-column:2;
       justify-self:center;
       width:520px;
       max-width:100%;
@@ -592,7 +590,6 @@
       white-space:nowrap;
     }
     .entry-date{
-      grid-column:3;
       justify-self:end;
     }
     .entry-meta,
