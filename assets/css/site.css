@@ -959,6 +959,13 @@
       .contact-inner{grid-template-columns:1fr}
       .gallery-grid{grid-template-columns:1fr}
       .entry-head{grid-template-columns:1fr}
+      .entry-head-title{grid-column:auto}
+      .entry-head-center{grid-column:auto}
+      .entry-date{grid-column:auto}
+      .audio-head{grid-template-columns:1fr;gap:12px}
+      .audio-head h3{justify-self:start}
+      .audio-duration{justify-self:start}
+      .audio-head audio{justify-self:start;width:100%}
     }
      @media (max-width:900px){
        .header-inner{padding:12px 16px}
