@@ -727,7 +727,7 @@
       color:var(--accent);
     }
     .entry-details p{
-      margin:0;
+      margin:0 0 8px;
     }
     .gallery-grid{
       display:grid;
