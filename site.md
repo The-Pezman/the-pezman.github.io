@@ -102,11 +102,11 @@ max: 12
   url: "https://imaginingthedigitalfuture.org/reports-and-publications/being-human-in-2035/being-human-in-2035-new-ways-of-doing-thinking-and-being"
   year: 2025
   description: "I was asked to answer the following question: 'Imagine digitally connected people’s daily lives in the social, political, and economic landscape of 2035. Will humans’ deepening partnership with and dependence upon AI and related technologies have changed being human for better or worse? Over the next decade, what is likely to be the impact of AI advances on the experience of being human? How might the expanding interactions between humans and AI affect what many people view today as core human traits and behaviors?'"
-- title: "The best and most beneficial changes in digital life that are likely by 2035 - Pew Research Center"
+- title: "The Best and Most Beneficial Changes in Digital Life That Are Likely By 2035 - Pew Research Center"
   url: "https://www.pewresearch.org/internet/2023/06/21/themes-the-best-and-most-beneficial-changes-in-digital-life-that-are-likely-by-2035"
   year: 2023
   description: "I was asked to envision the most optimisitic and best technology-driven innovations and changes we could predict for 2035"
-- title: "The most harmful or menacing changes in digital life that are likely by 2035 - Pew Research Center"
+- title: "The Most Harmful or Menacing Changes in Digital Life That Are Likely By 2035 - Pew Research Center"
   url: "https://www.pewresearch.org/internet/2023/06/21/themes-the-most-harmful-or-menacing-changes-in-digital-life-that-are-likely-by-2035"
   year: 2023
   description: "I was asked to envision the most pessimistic and worst technology-driven innovations and changes we could predict for 2035"
