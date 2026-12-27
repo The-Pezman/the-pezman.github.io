@@ -334,7 +334,7 @@ function renderTimeline(data) {
     ${entry.year ? `<span class="entry-date">${e(entry.year)}</span>` : ""}
   </div>
   ${meta ? `<p class="entry-meta">${e(meta)}</p>` : ""}
-  ${description ? `<div class="entry-desc">${description}</div>` : ""}
+  ${description ? `<details class="entry-details"><summary>Description</summary>${description}</details>` : ""}
 </li>`;
     });
   return `<ol class="entry-list">${items.join("")}</ol>`;
@@ -407,7 +407,7 @@ async function renderOrcid(fm, data) {
     allItems.push({
       title: work.title,
       year: work.year,
-      html: renderEntryItem({ title: work.title, year: work.year, meta, url: work.url }),
+      html: renderEntryItem({ title: work.title, year: work.year, meta: "", url: work.url, details: meta ? `<p class="entry-meta">${e(meta)}</p>` : "" }),
     });
   });
   reviews.forEach((review) => {
@@ -416,7 +416,7 @@ async function renderOrcid(fm, data) {
     allItems.push({
       title: review.title,
       year: review.year,
-      html: renderEntryItem({ title: review.title, year: review.year, meta, url: review.url }),
+      html: renderEntryItem({ title: review.title, year: review.year, meta: "", url: review.url, details: meta ? `<p class="entry-meta">${e(meta)}</p>` : "" }),
     });
   });
   allItems.sort((a, b) => String(b.year || "").localeCompare(String(a.year || "")) || a.title.localeCompare(b.title));
@@ -434,13 +434,14 @@ async function renderOrcid(fm, data) {
   );
 }
 
-function renderEntryItem({ title, year, meta, description, url }) {
+function renderEntryItem({ title, year, meta, description, url, details }) {
   const titleHtml = url
     ? `<a class="entry-title-link" href="${e(url)}" target="_blank">${e(title || "")}</a>`
     : e(title || "");
   const yearHtml = e(year || "");
   const metaHtml = meta ? `<p class="entry-meta">${e(meta)}</p>` : "";
   const descriptionHtml = description ? `<div class="entry-desc">${description}</div>` : "";
+  const detailsHtml = details ? `<details class="entry-details"><summary>Description</summary>${details}</details>` : "";
   return `<li class="entry-item">
   <div class="entry-head">
     <h3>${titleHtml}</h3>
@@ -448,6 +449,7 @@ function renderEntryItem({ title, year, meta, description, url }) {
   </div>
   ${metaHtml}
   ${descriptionHtml}
+  ${detailsHtml}
 </li>`;
 }
 
@@ -461,8 +463,9 @@ function renderWriting(data) {
       title: entry.title || "",
       year: entry.year || "",
       meta: "",
-      description,
+      description: "",
       url: entry.url || "",
+      details: description,
     });
   });
   return `<ol class="entry-list">${items.join("")}</ol>`;
