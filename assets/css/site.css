@@ -726,6 +726,9 @@
       text-transform:uppercase;
       color:var(--accent);
     }
+    .entry-details p{
+      margin:0;
+    }
     .gallery-grid{
       display:grid;
       grid-template-columns:repeat(3,1fr);
