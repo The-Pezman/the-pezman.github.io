@@ -729,7 +729,7 @@ class Builder {
     const lastName = e(nameParts[nameParts.length - 1] || "");
     return `<header class="site-header">
   <div class="header-inner">
-    <a class="wordmark" href="/">${firstName}<img src="${e(assetUrl("assets/images/pez.png"))}" alt="" class="wordmark-img" height="40">${lastName}</a>
+    <a class="wordmark" href="/"><span class="wordmark-part">${firstName}</span><img src="${e(assetUrl("assets/images/pez.png"))}" alt="" class="wordmark-img" height="40"><span class="wordmark-part">${lastName}</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
     <nav class="nav" id="primary-nav" aria-label="Primary">${nav}</nav>
   </div>
