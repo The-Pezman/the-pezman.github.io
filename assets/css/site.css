@@ -699,25 +699,14 @@
     .audio-meta{
       margin:8px 0 0;
     }
-    .audio-item details{
-      margin-top:12px;
-      color:var(--body);
-      font-size:clamp(1.2rem,2vw,1.6rem);
-    }
-    .audio-item summary{
-      cursor:pointer;
-      font-family:var(--sans);
-      font-size:22px;
-      letter-spacing:.1em;
-      text-transform:uppercase;
-      color:var(--accent);
-    }
+    .audio-item details,
     .entry-item details{
       margin-top:12px;
       color:var(--body);
       font-size:clamp(1.2rem,2vw,1.6rem);
       text-align:left;
     }
+    .audio-item summary,
     .entry-item summary{
       cursor:pointer;
       font-family:var(--sans);
