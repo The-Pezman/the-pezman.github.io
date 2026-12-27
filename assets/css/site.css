@@ -544,11 +544,20 @@
       border-bottom:1px solid var(--line);
     }
     .entry-head{
-      display:grid;
-      grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+      display:flex;
       align-items:center;
+      justify-content:space-between;
       gap:12px;
       margin-bottom:8px;
+      min-width:0;
+    }
+    .entry-head:has(.entry-head-center){
+      display:grid;
+      grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+      justify-content:initial;
+    }
+    .entry-head > h3{
+      flex:1 1 auto;
       min-width:0;
     }
     .entry-head h3,
