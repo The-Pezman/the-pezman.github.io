@@ -559,9 +559,11 @@
       line-height:1.15;
       font-weight:500;
     }
-    .entry-head h3{
-      flex:1 1 auto;
+    .entry-head-title{
+      flex:0 1 40%;
       min-width:0;
+    }
+    .entry-head-title h3{
       overflow-wrap:anywhere;
       hyphens:auto;
     }

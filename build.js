@@ -329,11 +329,13 @@ function renderTimeline(data) {
         : title;
       return `<li class="entry-item">
   <div class="entry-head">
-    <h3>${titleHtml}</h3>
+    <div class="entry-head-title">
+      <h3>${titleHtml}</h3>
+      ${meta ? `<p class="entry-meta">${e(meta)}</p>` : ""}
+    </div>
     ${video ? `<div class="entry-head-center">${video}</div>` : ""}
     ${entry.year ? `<span class="entry-date">${e(entry.year)}</span>` : ""}
   </div>
-  ${meta ? `<p class="entry-meta">${e(meta)}</p>` : ""}
   ${description ? `<details class="entry-details"><summary>Description</summary>${description}</details>` : ""}
 </li>`;
     });
