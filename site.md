@@ -308,9 +308,9 @@ Intro prose placeholder. Replace this with a short introduction to the practices
 ### Testimonials
 
 ::: testimonials
-- quote: "[Testimonial placeholder]"
-  author: "[Name]"
-  role: "[Role, organization]"
+- quote: "I was struggling with chronic migraines exacerbated by barometric pressure changes for a few years. It was getting to the point wherein traditional remedies were no longer effective. In a matter of minutes, Jeremy was able to identify the problem and pinpoint its cause with stunning accuracy, and my headaches are all but gone. "
+  author: "Michelle"
+  role: "Teacher, High School"
 :::
 
 <!-- id: art-music -->
